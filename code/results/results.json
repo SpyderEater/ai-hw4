@@ -1,0 +1,11 @@
+{
+ "gemma_direct": 0.6503,
+ "gemma_cot": 0.8203,
+ "gemma_pot_fs": 0.9118,
+ "mamay_direct": 0.5719,
+ "mamay_cot": 0.8268,
+ "mamay_pot_fs": 0.8987,
+ "mamay_ft_pot_retry": 0.9641,
+ "mamay_ft_sc_weak": 0.9673,
+ "mamay_ft_synth_retry": 0.9542
+}

@@ -1,0 +1,3817 @@
+id,skill,pred,raw,gold
+3982db,D-SUB,2.16,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('11.36')
+b = Decimal('9.2')
+answer = a - b
+```",2.16
+581dc2,U-TIME,673,"План: Перетворити хвилини на секунди (11 хв = 11 × 60 с), додати 13 секунд, отримати загальну кількість секунд.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Перетворення 11 хвилин у секунди
+minutes_to_seconds = 11 * 60
+# Додати 13 секунд
+total_seconds = minutes_to_seconds + 13
+
+answer = total_seconds
+```",673
+2dfcde,N-DIVREM,28,"План: Щоб знайти неповну частку від ділення 346 на 12, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 346 на 12 з остачею
+a = 346
+b = 12
+quotient = a // b
+
+answer = quotient
+```",28
+b21e45,F-MIXED,5/6,"План:  
+1. Поділити 47 на 6, щоб знайти цілу частину (ціле число) і залишок (дробова частина).  
+2. Дробова частина — це залишок, поділений на 6.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 47/6
+numerator = 47
+denominator = 6
+
+# Знаходимо цілу частину та дробову частину
+whole_part = numerator // denominator
+remainder = numerator % denominator
+
+# Дробова частина — це залишок, поділений на знаменник
+fractional_part = Fraction(remainder, denominator)
+
+# Відповідь — дробова частина як звичайний дріб
+answer = fractional_part
+```",5/6
+aea3ba,EQ-ADD-SUB,346,"План: Додамо 80 до обох сторін рівняння, щоб знайти x: x = 266 + 80.
+
+```python
+from fractions import Fraction
+
+x = 266 + 80
+answer = x
+```",346
+e6f1cf,N-DIV-MULTI,6802,"План: Використаємо ділення багатоцифрового числа на одноцифрове, з урахуванням точного результату через Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 54416 на 8
+result = Fraction(54416, 8)
+answer = int(result)
+```",6802
+2f4d87,MOTION,451,"План: Щоб знайти відстань, помножимо швидкість на час: 41 м/хв × 11 хв.
+
+```python
+from fractions import Fraction
+
+# Швидкість плавця у м/хв
+speed = 41
+
+# Час у хвилинах
+time = 11
+
+# Обчислення відстані
+distance = speed * time
+
+answer = distance
+```",451
+864889,U-MASS,41,"План: Перевести тонни в центнери (1 т = 10 ц), потім додати 1 ц.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 4 тонн у центнери: 4 * 10 = 40 ц
+# Додати 1 ц
+answer = 4 * 10 + 1
+```",41
+a7d833,N-ADD-MULTI,1492,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 776
+b = 716
+answer = a + b
+```",1492
+b33a09,G-AREA,12,"План: Оскільки площа квадрата дорівнює квадрату довжини сторони, то довжина сторони обчислюється як корінь квадратний з площі. Площа 144 см², тому сторона дорівнює √144.
+
+```python
+from math import sqrt
+
+area = 144
+side = int(sqrt(area))
+answer = side
+```",12
+501430,G-VOL,8,"План: Об'єм паралелепіпеда дорівнює площі основи помноженій на висоту, тому висоту знаходимо як відношення об'єму до площі основи.
+
+```python
+from fractions import Fraction
+
+# Дані з задачі
+volume = 240  # см³
+area_base = 30  # см²
+
+# Висота = об'єм / площа основи
+height = Fraction(volume, area_base)
+
+# Остаточна відповідь
+answer = int(height)
+```",8
+4c180e,AVG,16,"План: Сума об'ємів води ділиться на кількість відер для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Об'єми води у відрах
+volumes = [19, 20, 12, 13]
+
+# Обчислюємо суму та ділимо на кількість відер
+total = sum(volumes)
+count = len(volumes)
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",16
+cf69ce,F-REDUCE,1,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Чисельник скороченого дробу і є відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 4/12
+numerator = 4
+denominator = 12
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Чисельник скороченого дробу
+answer = fraction.numerator
+```",1
+f20baa,EQ-ADD-SUB,547,"План: Додамо 275 до обох сторін рівняння, щоб знайти x.  
+x = 272 + 275.
+
+```python
+from fractions import Fraction
+
+x = 272 + 275
+answer = x
+```",547
+ea1468,U-TIME,744,"План: Перевести години в хвилини (12 год = 12 × 60 хв), додати вже є хвилини (24 хв), отримати загальну кількість хвилин.
+
+```python
+from fractions import Fraction
+
+# Переведення 12 годин у хвилини
+hours_to_minutes = 12 * 60
+# Додати 24 хвилини
+total_minutes = hours_to_minutes + 24
+
+answer = total_minutes
+```",744
+160098,P-PCT,68,"План: Обчислимо 40% від 170 км, використовуючи дріб 40/100 та множення на довжину маршруту.
+
+```python
+from fractions import Fraction
+
+# Довжина маршруту
+route_length = 170
+
+# 40% як дріб
+percentage = Fraction(40, 100)
+
+# Обчислюємо відстань, яку пройшли туристи
+distance_traveled = route_length * percentage
+
+# Остаточна відповідь
+answer = int(distance_traveled)
+```",68
+193a1d,N-GCD,9,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(18, 27)
+```",9
+d3fff0,D-MUL10,0.07277,"План: Щоб поділити десятковий дріб на 100, достатньо змістити кому на два знаки вліво. Це можна зробити, використовуючи ділення на 100 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення ділення 7,277 на 100
+result = Decimal('7.277') / 100
+
+# Остаточна відповідь
+answer = float(result)
+```",0.07277
+1d88e6,N-DIVREM,14,"План: Щоб знайти неповну частку від ділення 114 на 8, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 114 на 8 з остачею
+a = 114
+b = 8
+quotient = a // b
+
+answer = quotient
+```",14
+0412b9,EQ-MUL,4,"План: Знайдемо х з рівняння 20 : x = 5, тобто x = 20 / 5. Виконаємо ділення з використанням Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 20 : x = 5
+# x = 20 / 5
+x = Fraction(20) / Fraction(5)
+
+# Остаточна відповідь
+answer = int(x)
+```",4
+f7a366,N-ROUND,907000,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000, округлити до найближчого цілого (за правилами округлення до тисяч — якщо залишок ≥ 5, то додамо 1, інакше залишимо без змін), а потім помножити на 1000.
+
+```python
+from math import floor
+
+number = 906647
+# Округлення до тисяч: ділимо на 1000, округлюємо до цілого (залишок ≥ 5 — додамо 1)
+remainder = number % 1000
+if remainder >= 5:
+    answer = (number // 1000 + 1) * 1000
+else:
+    answer = (number // 1000) * 1000
+",907000
+080448,G-VOL,6,"План: Об'єм паралелепіпеда дорівнює площі основи помноженій на висоту, тому висоту знаходимо як відношення об'єму до площі основи.
+
+```python
+from fractions import Fraction
+
+# Дані з задачі
+volume = 210  # дм³
+area_base = 35  # дм²
+
+# Висота = об'єм / площа основи
+height = Fraction(volume, area_base)
+
+# Остаточна відповідь
+answer = int(height)
+```",6
+2c718e,G-VOL,4,"План: Об'єм паралелепіпеда дорівнює площі основи помноженій на висоту, тому висоту знаходимо як відношення об'єму до площі основи.
+
+```python
+from fractions import Fraction
+
+# Дані з задачі
+volume = 280  # м³
+area_base = 70  # м²
+
+# Висота = об'єм / площа основи
+height = Fraction(volume, area_base)
+
+# Остаточна відповідь
+answer = int(height)
+```",4
+7d0248,N-ORDER,31,"План: Виконуємо множення 3 × 3, потім додаємо результат до 22, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення та додавання за правилами порядку дій
+multiplication = 3 * 3
+addition = 22 + multiplication
+
+answer = addition
+```",31
+b9e511,D-SUB,9.91,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('22.31')
+b = Decimal('12.4')
+answer = a - b
+```",9.91
+330d80,EQ-MUL,8,"План: Знайдемо х з рівняння 88 : x = 11, помножимо обидві частини на х і поділимо 88 на 11.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 88 : x = 11
+# x = 88 / 11
+x = Fraction(88) / Fraction(11)
+
+# Остаточна відповідь
+answer = int(x)
+```",8
+bf3fc9,WORD-1,183,"План: Віднімемо кількість використаних аркушів від загальної кількості аркушів у пачці.
+
+```python
+from fractions import Fraction
+
+# Загальна кількість аркушів
+total_sheets = 599
+
+# Використані аркуші
+used_sheets = 416
+
+# Залишилися аркуші
+remaining_sheets = total_sheets - used_sheets
+
+answer = remaining_sheets
+```",183
+549813,N-DIV-MULTI,506,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що 1518 ділиться на 3 без остачі.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 1518 на 3
+result = Fraction(1518, 3)
+answer = int(result)
+```",506
+84d9ab,N-DIV-MULTI,509,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що 2036 ділиться на 4 без остачі.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 2036 на 4
+result = Fraction(2036, 4)
+answer = int(result)
+```",509
+582ad4,EQ-ADD-SUB,17,"План: Віднімемо 23 від 40, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+x = 40 - 23
+answer = x
+```",17
+cd7276,MOTION,2,"План: Щоб знайти час, ділимо відстань на швидкість: \( t = \frac{S}{v} \). Відстань — 36 км, швидкість — 18 км/год.
+
+```python
+from fractions import Fraction
+
+S = 36
+v = 18
+
+t = Fraction(S, v)
+answer = int(t)
+```",2
+e4a698,WORD-1,109,"План: Віднімемо кількість використаних м'ячів від загальної кількості м'ячів.
+
+```python
+from fractions import Fraction
+
+# Загальна кількість м'ячів
+total_balls = 448
+# Використані м'ячі
+used_balls = 339
+# М'ячі, що залишилися
+remaining_balls = total_balls - used_balls
+
+answer = remaining_balls
+```",109
+5b3158,N-LCM,180,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 36 і 45 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 36
+b = 45
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",180
+b89aa4,D-SUB,12.81,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('26.11')
+b = Decimal('13.3')
+answer = a - b
+```",12.81
+9f8abc,N-POWER,34,"План: Обчисли степінь 2 в третій потужності (2³) і додай до нього 26.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 2 в третій потужності
+stepen = 2 ** 3
+
+# Додавання 26
+result = stepen + 26
+
+answer = result
+```",34
+8234ef,N-MUL-MULTI,1416,"План: Множимо 59 на 24, розкладаючи 24 на 20 + 4, тоді 59 × 24 = 59 × (20 + 4) = 59 × 20 + 59 × 4. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 59 × 24
+# 24 = 20 + 4
+# 59 × 24 = 59 × 20 + 59 × 4
+
+part1 = 59 * 20
+part2 = 59 * 4
+result = part1 + part2
+
+answer = result
+```",1416
+d6986e,EQ-ADD-SUB,432,"План: Віднімемо 379 від 811, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+x = 811 - 379
+answer = x
+```",432
+a55020,U-MASS,42000,"План:  
+1 кг = 1000 г, тому 42 кг = 42 × 1000 г.  
+
+```python
+from fractions import Fraction
+
+# Переведення 42 кг у грами
+kg = 42
+grams = kg * 1000
+
+answer = grams
+```",42000
+e4e7dc,WORD-1,708,"План: Додати кількість стільців, які були спочатку, до кількості, яку привезли.  
+
+```python
+from fractions import Fraction
+
+# Кількість стільців спочатку і привезених
+initial_chairs = 603
+additional_chairs = 105
+
+# Загальна кількість стільців
+total_chairs = initial_chairs + additional_chairs
+
+answer = total_chairs
+```",708
+f4e2ea,D-ADD,17.5,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('8.6')
+b = Decimal('8.9')
+answer = a + b
+```",17.5
+84a94d,WORD-1,317,"План: Віднімемо висоту другої вежі від висоти першої, щоб знайти різницю.
+
+```python
+from fractions import Fraction
+
+# Висоти веж
+height_first = 848
+height_second = 531
+
+# Різниця висот
+difference = height_first - height_second
+
+answer = difference
+```",317
+7879e9,WORD-2,65,"План: Спочатку обчислимо кількість яблук у пакетах (12 × 3), потім додамо окремі 29 яблук.
+
+```python
+from fractions import Fraction
+
+# Кількість яблук у пакетах
+apples_in_bags = 12 * 3
+# Окремі яблука
+extra_apples = 29
+# Всього яблук
+total_apples = apples_in_bags + extra_apples
+
+answer = total_apples
+```",65
+94996a,N-DIVTEST,2,"**План:**  
+Щоб число ділилося на 3, суми його цифр має бути дільною на 3. Обчисли суму цифр кожного числа та перевір, чи ділиться вона на 3.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+def sum_of_digits(n):
+    return sum(int(digit) for digit in str(n))
+
+numbers = [250, 453, 603, 449, 517, 658, 376, 221]
+count = 0
+
+for num in numbers:
+    digit_sum = sum_of_digits(num)
+    if digit_sum % 3 == 0:
+        count += 1
+
+answer = count
+```",2
+eb461d,U-MASS,17,"План:  
+1 тонна = 1000 кг, тому щоб перетворити кілограми на тонни, ділимо на 1000.  
+
+```python
+from fractions import Fraction
+
+# Перетворення 17000 кг у тонни
+kg = 17000
+tonnes = Fraction(kg, 1000)
+
+# Остаточна відповідь
+answer = int(tonnes)
+```",17
+44c5dd,N-ORDER,32,"План: Виконуємо множення 8 × 5, потім віднімаємо результат від 72, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 8 × 5
+multiplication = 8 * 5
+
+# Виконуємо віднімання
+result = 72 - multiplication
+
+answer = result
+```",32
+d4e520,N-DIV-MULTI,206,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що результат має бути цілим, оскільки 1236 ділиться на 6 без остачі.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 1236 на 6
+result = Fraction(1236, 6)
+answer = int(result)
+```",206
+e5eab8,EQ-MUL,27,"План: Вираз 14 × x = 378 можна перетворити на x = 378 / 14. Обчислимо це ділення за допомогою дробу, використовуючи Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 14 * x = 378
+x = Fraction(378, 14)
+
+# Остаточна відповідь
+answer = int(x)
+```",27
+b88fb0,WORD-1,72,"План: Множимо кількість стільців у ряду на кількість рядів.  
+
+```python
+from fractions import Fraction
+
+# Кількість стільців у ряду
+seats_per_row = 24
+# Кількість рядів
+rows = 3
+
+# Обчислюємо загальну кількість стільців
+total_seats = seats_per_row * rows
+
+answer = total_seats
+```",72
+a97fee,N-DIV-MULTI,903,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що 2709 ділиться на 3 без остачі.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 2709 на 3
+result = Fraction(2709, 3)
+answer = int(result)
+```",903
+7244f7,P-PCT,245,"План: Якщо 40% від ціни дорівнює 98 грн, то ціна без знижки — це 98 поділена на 0.4 (або на 2/5), тобто 98 * (5/2).
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Знижка 40% = 0.4 = 2/5
+# 98 грн — це 2/5 від ціни
+# Тоді ціна без знижки — це 98 / (2/5) = 98 * (5/2)
+
+# Обчислюємо
+discount_fraction = Fraction(2, 5)
+original_price = 98 / discount_fraction
+
+# Остаточна відповідь
+answer = int(original_price)
+```",245
+fadb89,N-ADD-MULTI,660,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 268
+b = 392
+answer = a + b
+```",660
+283a75,G-PERIM,31,"План: Якщо периметр квадрата дорівнює 124 мм, то довжина сторони дорівнює периметру, поділеному на 4.
+
+```python
+from fractions import Fraction
+
+perimeter = 124
+side = perimeter // 4
+answer = side
+```",31
+eb436d,F-MIXED,12,"План: Порівняємо чисельник з знаменником, щоб визначити цілу частину — це кількість разів, коли знаменник міститься у чисельнику. Остача буде залишком після ділення. Ціла частина — це ціла частина від ділення чисельника на знаменник.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 149/12
+numerator = 149
+denominator = 12
+
+# Виділимо цілу частину
+whole_part = numerator // denominator
+
+# Остаточна відповідь — ціла частина
+answer = whole_part
+```",12
+4dd75f,N-ORDER,92,"План: Виконуємо множення 6 × 3, потім додаємо результат до 74, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 6 × 3
+multiplication = 6 * 3
+# Додаємо до 74
+result = 74 + multiplication
+answer = result
+```",92
+3630bd,F-MIXED,10,"План: Порівняємо чисельник з знаменником, щоб визначити цілу частину — це кількість разів, коли знаменник міститься у чисельнику. Остача буде залишком після ділення. Ціла частина — це ціла частина від ділення чисельника на знаменник.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 81/8
+numerator = 81
+denominator = 8
+
+# Виділимо цілу частину
+whole_part = numerator // denominator
+
+# Остаточна відповідь — ціла частина
+answer = whole_part
+```",10
+1206be,D-MUL10,13.8,"План: Щоб поділити десятковий дріб на 10, достатньо змістити кому на одну позицію вліво. Це можна зробити, використовуючи ділення на 10 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення 138 : 10
+result = Decimal('138') / Decimal('10')
+
+# Остаточна відповідь
+answer = int(result * 10) / 10  # Округлення до десятих, але тут відповідь точна
+answer = float(result)
+```",69/5
+2fec42,N-SUB-MULTI,685,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 943 і 258.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 943 - 258
+```",685
+f0b2a5,N-DIVTEST,3,"**План:**  
+Щоб число ділилося на 9, суми його цифр має бути дільною на 9. Обчисли суму цифр кожного числа та перевір, чи ділиться вона на 9.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+def sum_of_digits(n):
+    return sum(int(digit) for digit in str(n))
+
+numbers = [250, 317, 243, 612, 948, 352, 420, 729]
+count = 0
+
+for num in numbers:
+    digit_sum = sum_of_digits(num)
+    if digit_sum % 9 == 0:
+        count += 1
+
+answer = count
+```",3
+8aaaf2,N-DIVREM,2,"План: Використаємо ділення з остачею, де остача — це значення, що залишається після ділення 65 на 3.
+
+```python
+from fractions import Fraction
+
+# Ділення 65 на 3 з остачею
+# Остача — це 65 % 3
+answer = 65 % 3
+```",2
+63a362,N-MUL-MULTI,10248,"План: Множимо 244 на 42, розкладаючи 42 на 40 + 2, тоді 244 × 42 = 244 × (40 + 2) = 244 × 40 + 244 × 2. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 244 × 42
+# 42 = 40 + 2
+# 244 × 40 = 244 × 4 × 10
+# 244 × 2 = 244 × 2
+# Додамо результати
+
+part1 = 244 * 40
+part2 = 244 * 2
+result = part1 + part2
+
+answer = result
+```",10248
+28c333,N-POWER,241,"План: Обчисли степінь 4 в четвертій потужності (4⁴) і відніми від нього 15.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 4 в четвертій потужності
+power = 4 ** 4
+
+# Віднімання 15
+result = power - 15
+
+answer = result
+```",241
+69fd7f,N-DIVTEST,3,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 або 5 — це і є числа, діляться на 5. У списку таких чисел — 725, 355, 890.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [725, 157, 777, 355, 890, 684, 422, 781]
+
+# Підрахуємо, скільки з них діляться на 5
+count = 0
+for num in numbers:
+    if num % 10 == 0 or num % 10 == 5:
+        count += 1
+
+answer = count
+```",3
+010e7b,MOTION,3,"План: Щоб знайти час, ділимо відстань на швидкість: \( t = \frac{S}{v} \).
+
+```python
+from fractions import Fraction
+
+S = 279  # відстань у км
+v = 93   # швидкість у км/год
+
+t = Fraction(S, v)
+answer = int(t)
+```",3
+c1611e,U-MASS,210,"План:  
+1 тонна = 10 центнерів, тому 21 т = 21 × 10 центнерів.  
+
+```python
+from fractions import Fraction
+
+# Переведення 21 тонни у центнери
+tons = 21
+centners = tons * 10
+
+answer = centners
+```",210
+959807,N-LCM,30,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 15 і 10 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 15
+b = 10
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",30
+dd9a7e,N-DIVTEST,3,"**План:**  
+Перевіримо, які з чисел парні (діляться на 2), оскільки число ділиться на 2 тоді і тільки тоді, коли його остання цифра парна (0, 2, 4, 6, 8).
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [159, 622, 772, 415, 732, 699, 395, 645]
+
+# Підрахуємо, скільки з них діляться на 2
+count = 0
+for num in numbers:
+    if num % 2 == 0:
+        count += 1
+
+answer = count
+```",3
+426438,N-DIVREM,13,"План: Щоб знайти неповну частку від ділення 121 на 9, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 121 на 9 з остачею
+a = 121
+b = 9
+quotient = a // b
+
+answer = quotient
+```",13
+8658a0,EQ-ADD-SUB,519,"План: Додамо 264 до обох сторін рівняння, щоб знайти x.  
+x = 255 + 264.
+
+```python
+from fractions import Fraction
+
+x = 255 + 264
+answer = x
+```",519
+9a6aa6,N-LCM,140,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 20 і 28 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 20
+b = 28
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",140
+ce2eda,P-PCT,304,"План: Обчислимо 40% від 760 грн, використовуючи дріб 40/100 та множення на ціну.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Ціна товару
+price = 760
+
+# Знижка 40%
+discount_fraction = Fraction(40, 100)
+discount_amount = discount_fraction * price
+
+# Остаточна відповідь
+answer = int(discount_amount)
+```",304
+858508,WORD-1,416,"План: Множимо ціну одного зошита на кількість зошитів.  
+
+```python
+from fractions import Fraction
+
+# Ціна одного зошита
+price_per_notebook = 52
+
+# Кількість зошитів
+quantity = 8
+
+# Обчислюємо загальну вартість
+total_cost = price_per_notebook * quantity
+
+answer = total_cost
+```",416
+306daf,P-PCT,740,"План: Якщо 20% маршруту дорівнює 148 км, то весь маршрут становить 148 км поділене на 20% (тобто на 0.2). Це можна обчислити як 148 / 0.2.
+
+```python
+from fractions import Fraction
+
+# 20% = 1/5, тому весь маршрут = 148 / (1/5) = 148 * 5
+distance_part = 148
+percentage_fraction = Fraction(20)
+whole_route = distance_part / percentage_fraction
+
+answer = int(whole_route)
+```",740
+a9f530,N-ADD-MULTI,1564,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 807
+b = 757
+answer = a + b
+```",1564
+d51560,U-TIME,772,"План: Перевести години в хвилини (12 год = 12 × 60 хв), додати вже є хвилини (52 хв), отримати загальну кількість хвилин.
+
+```python
+from fractions import Fraction
+
+# Переведення 12 годин у хвилини
+hours_to_minutes = 12 * 60
+# Додати 52 хвилини
+total_minutes = hours_to_minutes + 52
+
+answer = total_minutes
+```",772
+8586ab,F-REDUCE,6,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Знаменник скороченого дробу і буде відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 45/54
+numerator = 45
+denominator = 54
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Знаменник скороченого дробу
+answer = fraction.denominator
+```",6
+650f9d,P-PCT,138,"План: Знайдемо 25% від 552, помноживши 552 на 25 і поділивши на 100. Використаємо дробове представлення для точності.
+
+```python
+from fractions import Fraction
+
+# Знаходимо 25% від 552
+percentage = Fraction(25, 100)
+result = percentage * 552
+answer = int(result)
+```",138
+82438d,MOTION,22,"План: Щоб знайти час, ділимо відстань на швидкість: \( t = \frac{S}{v} \). Відстань — 748 м, швидкість — 34 м/хв.
+
+```python
+from fractions import Fraction
+
+S = 748
+v = 34
+
+t = Fraction(S, v)
+answer = int(t)
+```",22
+9c6396,D-MUL10,0.926,"План: Щоб поділити десяткове число на 1000, достатньо змістити кому на три позиції вліво. Це можна зробити, використовуючи ділення на 1000 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення 926 : 1000
+result = Decimal('926') / Decimal('1000')
+
+# Остаточна відповідь
+answer = float(result)
+```",463/500
+4a2052,N-SUB-MULTI,592,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 801 і 209.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 801 - 209
+```",592
+1f3c42,N-ADD-MULTI,663,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 139
+b = 524
+answer = a + b
+```",663
+9d6cd5,N-GCD,10,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(70, 80)
+```",10
+f0437d,P-PCT,760,"План: Якщо 25% від ціни дорівнює 190 грн, то ціна без знижки — це 190 поділена на 0.25 (або на 1/4). Використаємо дріб 1/4 як десятковий 0.25.
+
+```python
+from fractions import Fraction
+
+# Знижка 25% = 1/4, тому ціна без знижки = 190 / (1/4) = 190 * 4
+price_with_discount = 190
+discount_fraction = Fraction(1, 4)
+price_without_discount = price_with_discount / discount_fraction
+
+answer = int(price_without_discount)
+```",760
+452383,WORD-2,67,"План: Спочатку віднімемо 273 см від загальної довжини, потім віднімемо ще 223 см від результату.
+
+```python
+from fractions import Fraction
+
+# Загальна довжина стрічки
+total_length = 563
+
+# Перший відрізок
+first_cut = 273
+
+# Другий відрізок
+second_cut = 223
+
+# Обчислюємо залишок
+remaining = total_length - first_cut - second_cut
+
+answer = remaining
+```",67
+6d46c6,D-MUL10,69.54,"План: Щоб помножити десятковий дріб на 10, достатньо перенести кому на одну цифру вправо. У нашому випадку 6,954 × 10 = 69,54.
+
+```python
+from decimal import Decimal
+
+# Множення 6,954 на 10
+value = Decimal('6.954') * 10
+
+# Остаточна відповідь
+answer = float(value)
+```",69.54
+ce1075,D-ADD,12.2,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('6.3')
+b = Decimal('5.9')
+answer = a + b
+```",12.2
+77d74e,D-MUL10,56.88,"План: Щоб помножити десятковий дріб на 10, достатньо перенести кому на одну цифру вправо. У нашому випадку 5,688 × 10 = 56,88.
+
+```python
+from decimal import Decimal
+
+# Множення 5,688 на 10
+value = Decimal('5.688') * 10
+
+# Остаточна відповідь
+answer = float(value)
+```",56.88
+d325ec,N-GCD,15,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(60, 75)
+```",15
+bd0b9c,N-GCD,12,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(60, 72)
+```",12
+30092c,P-PCT,558,"План: Перевести 75% у дріб (3/4), помножити на 744 і обчислити результат.
+
+```python
+from fractions import Fraction
+
+# Знайти 75% від 744
+percentage = Fraction(75, 100)
+result = percentage * 744
+answer = int(result)
+```",558
+b870e4,D-ADD,18,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('9.4')
+b = Decimal('8.6')
+answer = a + b
+```",18
+77342c,D-SUB,16.83,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('26.93')
+b = Decimal('10.1')
+answer = a - b
+```",16.83
+c44de1,N-DIV-MULTI,4004,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що 20020 ділиться на 5 без остачі.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 20020 на 5
+result = Fraction(20020, 5)
+answer = int(result)
+```",4004
+2650b3,N-POWER,11,"План: Обчисли степінь 2 в третій потужності (2³) і додай до нього 3.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 2 в третій потужності
+stepen = 2 ** 3
+
+# Додавання 3
+result = stepen + 3
+
+answer = result
+```",11
+f4039d,N-ROUND,21,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000 і округлити до найближчого цілого, використовуючи цілочисельне ділення.
+
+```python
+from math import floor
+
+number = 21816
+# Округлення до тисяч — ділимо на 1000 і округлюємо до цілого
+answer = int(number / 1000)
+```",22000
+c846f7,N-LCM,80,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 16 і 10 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 16
+b = 10
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",80
+039e25,D-ADD,19.1,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('9.6')
+b = Decimal('9.5')
+answer = a + b
+```",19.1
+cda984,WORD-2,608,"План: Обчислимо виручку від квитків для дітей (8 × 21) і від квитків для дорослих (11 × 40), потім додамо результати.
+
+```python
+from fractions import Fraction
+
+# Виручка від квитків для дітей
+children_revenue = 8 * 21
+
+# Виручка від квитків для дорослих
+adults_revenue = 11 * 40
+
+# Загальна виручка
+total_revenue = children_revenue + adults_revenue
+
+answer = total_revenue
+```",608
+82fc5b,G-PERIM,16,"План: Якщо периметр квадрата дорівнює 64 м, то довжина сторони дорівнює периметру, поділеному на 4.
+
+```python
+from fractions import Fraction
+
+perimeter = 64
+side = perimeter // 4
+answer = side
+```",16
+a0ff79,AVG,8,"План: Сума об'ємів води ділиться на кількість відер для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Об'єми води у відрах
+volumes = [2, 9, 13]
+
+# Сума об'ємів
+total = sum(volumes)
+
+# Кількість відер
+n = len(volumes)
+
+# Середнє арифметичне
+average = Fraction(total, n)
+
+# Остаточна відповідь
+answer = int(average)
+```",8
+208e7c,N-DIVREM,19,"План: Щоб знайти неповну частку від ділення 98 на 5, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 98 на 5 з остачею
+a = 98
+b = 5
+quotient = a // b
+
+answer = quotient
+```",19
+3c981c,N-GCD,16,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(80, 112)
+```",16
+573bd1,G-VOL,96,"План: Об'єм прямокутного паралелепіпеда обчислюється як добуток довжини, шириної і висоти. У цьому випадку всі сторони — цілі числа, тому просто перемножаємо їх.
+
+```python
+from fractions import Fraction
+
+# Дані
+length = 8
+width = 4
+height = 3
+
+# Обчислення об'єму
+volume = length * width * height
+
+# Остаточна відповідь
+answer = volume
+```",96
+d0b638,N-DIV-MULTI,303,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що результат має бути цілим числом (оскільки 606 ділиться на 2 без остачі).
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 606 на 2
+result = Fraction(606, 2)
+answer = int(result)
+```",303
+06f304,AVG,28,"План: Сума довжин тіні ділиться на кількість днів для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Довжини тіні в сантиметрах
+lengths = [24, 27, 26, 35]
+
+# Обчислюємо суму та ділимо на кількість днів
+total = sum(lengths)
+count = len(lengths)
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",28
+98bc7f,N-DIVTEST,3,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 або 5 — це і є числа, діляться на 5. У списку таких чисел — 548, 450, 520.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [574, 979, 548, 434, 407, 450, 765, 520]
+
+# Підрахуємо, скільки з них діляться на 5
+count = 0
+for num in numbers:
+    if num % 10 == 0 or num % 10 == 5:
+        count += 1
+
+answer = count
+```",3
+8b23f0,N-POWER,184,"План: Обчисли степінь 12 в квадраті (12²) та додай до нього 40.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 12 в квадраті та додавання 40
+result = 12**2 + 40
+answer = result
+```",184
+30e614,G-VOL,8,"План: Об'єм паралелепіпеда дорівнює площі основи помноженій на висоту, тому висоту знаходимо як відношення об'єму до площі основи.
+
+```python
+from fractions import Fraction
+
+# Дані з задачі
+volume = 640  # см³
+area_base = 80  # см²
+
+# Висота = об'єм / площа основи
+height = Fraction(volume, area_base)
+
+# Остаточна відповідь
+answer = int(height)
+```",8
+b46ef0,D-SUB,10.06,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('14.96')
+b = Decimal('4.9')
+answer = a - b
+```",10.06
+d3ff77,U-MASS,56000,"План:  
+1 кг = 1000 г, тому 56 кг = 56 × 1000 г.  
+
+```python
+from fractions import Fraction
+
+# Переведення 56 кг у грами
+kg = 56
+grams = kg * 1000
+
+answer = grams
+```",56000
+723d82,D-MUL10,2521,"План: Щоб помножити десятковий дріб на 1000, достатньо перенести кому на 3 позиції вправо. У нашому випадку 2,521 × 1000 = 2521.
+
+```python
+from decimal import Decimal
+
+# Множення 2,521 на 1000
+value = Decimal('2.521') * 1000
+
+# Остаточна відповідь
+answer = int(value)
+```",2521
+61b1c6,N-ROUND,622,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000 і округлити до найближчого цілого, використовуючи цілочисельне ділення.
+
+```python
+from math import floor
+
+number = 622371
+# Округлення до тисяч — ділимо на 1000 і округлюємо до цілого
+answer = int(number / 1000)
+```",622000
+5c0dc6,MOTION,804,"План: Сума швидкостей двох автобусів дорівнює 78 + 56 = 134 км/год. Вони зустрілися через 6 год, тому відстань дорівнює швидкості на час: 134 × 6.
+
+```python
+from fractions import Fraction
+
+# Швидкості автобусів у км/год
+speed1 = 78
+speed2 = 56
+
+# Час зустрічі у годинах
+time = 6
+
+# Сума швидкостей
+total_speed = speed1 + speed2
+
+# Відстань = швидкість × час
+distance = total_speed * time
+
+answer = distance
+```",804
+6c34a5,AVG,29,"План: Сума температур ділиться на кількість днів для знаходження середньої температури.
+
+```python
+from fractions import Fraction
+
+temperatures = [24, 27, 30, 35]
+n = len(temperatures)
+total = sum(temperatures)
+average = Fraction(total, n)
+answer = int(average)
+```",29
+7e7bd5,F-REDUCE,6,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника дробу 42/60, це і буде відповідь.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+# Дріб 42/60
+numerator = 42
+denominator = 60
+
+# Знаходимо НСД
+common_divisor = gcd(numerator, denominator)
+
+answer = common_divisor
+```",6
+a509ce,WORD-2,25,"План: Спочатку знайдемо загальну масу яблук, потім поділимо її на кількість ящиків.
+
+```python
+from fractions import Fraction
+
+# Маса яблук кожного дня
+day1 = 94
+day2 = 81
+
+# Загальна маса яблук
+total = day1 + day2
+
+# Кількість ящиків
+boxes = 7
+
+# Маса яблук у кожному ящику
+answer = Fraction(total, boxes)
+```",25
+a5dc58,N-MUL-MULTI,24960,"План: Множимо 260 на 96, розкладаючи 96 на 90 + 6, потім додаємо результати.
+
+```python
+from fractions import Fraction
+
+# Обчислення 260 × 96
+# 96 = 90 + 6
+# 260 × 90 = 260 × 9 × 10
+# 260 × 6 = 260 × 6
+# Додамо результати
+
+result_90 = 260 * 90
+result_6 = 260 * 6
+total = result_90 + result_6
+
+answer = total
+```",24960
+46af8c,N-ROUND,22000,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000, округлити до найближчого цілого (за правилами округлення до тисяч — залишок < 5 — відкидаємо, > 5 — додаємо), і помножити на 1000.
+
+```python
+from math import floor
+
+number = 22435
+# Округлення до тисяч: ділимо на 1000, округлюємо до цілого (залишок < 5 — відкидаємо)
+remainder = number % 1000
+if remainder < 500:
+    answer = (number // 1000) * 1000
+elif remainder >= 500:
+    answer = ((number // 1000) + 1) * 1",22000
+b2ef16,U-LEN,1605,"План: Перевести метри в сантиметри (1 м = 100 см), потім додати вже є відомі сантиметри.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 16 м у сантиметри
+metres_to_cm = 16 * 100
+# Додати 5 см
+total_cm = metres_to_cm + 5
+
+answer = total_cm
+```",1605
+a23b7a,WORD-1,29,"План: Щоб знайти ціну одного зошита, потрібно поділити загальну вартість на кількість зошитів.
+
+```python
+from fractions import Fraction
+
+total_cost = 290
+number_of_notebooks = 10
+
+price_per_notebook = Fraction(total_cost, number_of_notebooks)
+answer = int(price_per_notebook)
+```",29
+2f8e45,EQ-MUL,27,"План: Вираз x × 12 = 324 можна розв'язати, поділивши 324 на 12. Оскільки це ділення цілих чисел, використаємо Fraction для точного обчислення.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння x * 12 = 324
+x = Fraction(324, 12)
+
+# Остаточна відповідь
+answer = int(x)
+```",27
+1b37ca,N-SUB-MULTI,606,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 850 і 244.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 850 - 244
+```",606
+74bf58,N-SUB-MULTI,349,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 496 і 147.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 496 - 147
+```",349
+4d52f4,MOTION,256,"План: Сума швидкостей двох велосипедистів дорівнює 13 + 19 = 32 км/год. Вони зустрілися через 8 год, тому відстань дорівнює швидкості на час: 32 × 8.
+
+```python
+from fractions import Fraction
+
+# Швидкості велосипедистів у км/год
+speed1 = 13
+speed2 = 19
+
+# Час зустрічі у годинах
+time = 8
+
+# Сума швидкостей
+total_speed = speed1 + speed2
+
+# Відстань = швидкість × час
+distance = total_speed * time
+
+answer = distance
+```",256
+4c2249,N-DIVTEST,4,"**План:**  
+Перевіримо, які з чисел парні (діляться на 2), оскільки число ділиться на 2 тоді і тільки тоді, коли його остання цифра парна.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [372, 215, 894, 513, 244, 983, 318, 257]
+
+# Підрахуємо, скільки з них діляться на 2
+count = 0
+for num in numbers:
+    if num % 2 == 0:
+        count += 1
+
+answer = count
+```",4
+8e09d8,EQ-ADD-SUB,445,"План: Віднімемо 21 від 466, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+x = 466 - 21
+answer = x
+```",445
+2f9e09,D-ADD,16.1,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('7.5')
+b = Decimal('8.6')
+answer = a + b
+```",16.1
+fad0eb,D-SUB,18.78,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('21.98')
+b = Decimal('3.2')
+answer = a - b
+```",18.78
+40b217,AVG,21,"План: Сума довжин тіні ділиться на кількість днів для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Довжини тіні в сантиметрах
+lengths = [20, 23, 16, 17, 29]
+
+# Обчислюємо суму та ділимо на кількість днів
+total = sum(lengths)
+count = len(lengths)
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",21
+31cd1f,EQ-ADD-SUB,69,"План: Віднімемо 79 від 148, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+x = 148 - 79
+answer = x
+```",69
+e2f01c,F-MIXED,7/9,"План:  
+1. Поділити 79 на 9, щоб знайти цілу частину та залишок.  
+2. Дробова частина — це залишок, поділений на 9.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 79/9
+numerator = 79
+denominator = 9
+
+# Знаходимо цілу частину та дробову частину
+whole_part = numerator // denominator
+remainder = numerator % denominator
+
+# Дробова частина — це залишок, поділений на знаменник
+fractional_part = Fraction(remainder, denominator)
+
+# Відповідь — дробова частина
+answer = fractional_part
+```",7/9
+8ff59c,N-ROUND,599600,"План: Щоб округлити число до сотень, потрібно поділити його на 100, округлити до найближчого цілого (за правилами округлення вгору, якщо залишок ≥ 5), а потім помножити на 100.
+
+```python
+from math import floor
+
+number = 599659
+# Округлення до сотень: ділимо на 100, округлюємо до цілого (за правилами округлення вгору)
+remainder = number % 100
+if remainder >= 50:
+    answer = (number // 100 + 1) * 100
+else:
+    answer = (number // 100) * 100
+```",599700
+0dbb88,D-SUB,4.83,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('12.53')
+b = Decimal('7.7')
+answer = a - b
+```",4.83
+506210,AVG,43,"План: Додати числа і поділити на кількість чисел (3). Остаточну відповідь записати у змінну answer.
+
+```python
+from fractions import Fraction
+
+# Числа
+a = 40
+b = 42
+c = 47
+
+# Сума чисел
+sum_numbers = a + b + c
+
+# Кількість чисел
+count = 3
+
+# Середнє арифметичне
+average = Fraction(sum_numbers, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",43
+aebf78,U-MASS,3479,"План: Перевести тонни в кілограми (1 т = 1000 кг), потім додати 479 кг.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 3 тонн у кілограми
+tons = 3
+kg_from_tons = tons * 1000
+
+# Додати 479 кг
+total_kg = kg_from_tons + 479
+
+answer = total_kg
+```",3479
+e858e7,AVG,11,"План: Сума об'ємів води ділиться на кількість відер для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Об'єми води у відрах
+volumes = [12, 16, 10, 6]
+
+# Сума об'ємів
+total = sum(volumes)
+
+# Кількість відер
+n = len(volumes)
+
+# Середнє арифметичне
+average = Fraction(total, n)
+
+# Остаточна відповідь
+answer = int(average)
+```",11
+48d459,AVG,42,"План: Додати всі числа і поділити на кількість чисел (4). Остаточну відповідь записати у змінну answer.
+
+```python
+from fractions import Fraction
+
+# Числа
+numbers = [45, 48, 43, 32]
+
+# Сума чисел
+total = sum(numbers)
+
+# Кількість чисел
+count = len(numbers)
+
+# Середнє арифметичне
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",42
+338cf0,WORD-2,36,"План: Спочатку обчислимо кількість стільців біля столів (4 столи × 7 стільців), потім додамо стільці біля стіни (8 стільців).
+
+```python
+from fractions import Fraction
+
+# Кількість столів і стільців біля кожного
+tables = 4
+seats_per_table = 7
+seats_by_wall = 8
+
+# Обчислюємо загальну кількість стільців
+total_seats = tables * seats_per_table + seats_by_wall
+
+answer = total_seats
+```",36
+498893,N-ADD-MULTI,763,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 464
+b = 299
+answer = a + b
+```",763
+02d631,U-TIME,600,"План:  
+1 година = 60 хвилин, тому множимо 10 на 60.
+
+```python
+from fractions import Fraction
+
+# Переведення 10 годин у хвилини
+hours = 10
+minutes = hours * 60
+
+answer = minutes
+```",600
+845074,D-ADD,11,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('8.9')
+b = Decimal('2.1')
+answer = a + b
+```",11
+81b477,AVG,44,"План: Сума довжин тіні ділиться на кількість днів для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Довжини тіні в сантиметрах
+lengths = [45, 50, 43, 48, 34]
+
+# Обчислюємо суму та ділимо на кількість днів
+total = sum(lengths)
+count = len(lengths)
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",44
+273210,D-SUB,4.83,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('11.23')
+b = Decimal('6.4')
+answer = a - b
+```",4.83
+395869,G-VOL,480,"План: Об'єм прямокутного паралелепіпеда обчислюється як добуток довжини, шириної і висоти. У цьому випадку всі сторони — цілі числа, тому просто перемножаємо їх.
+
+```python
+from fractions import Fraction
+
+# Дані
+length = 10
+width = 8
+height = 6
+
+# Обчислення об'єму
+volume = length * width * height
+
+# Остаточна відповідь
+answer = volume
+```",480
+a0aaaa,U-MASS,55,"План:  
+1 кг = 0,01 центнера, тому 5500 кг = 5500 × 0,01 центнерів.  
+
+```python
+from fractions import Fraction
+
+# Переведення 5500 кг у центнери
+# 1 кг = 0,01 центнера
+kg = 5500
+centners = kg * Fraction(1, 100)
+
+answer = int(centners)
+```",55
+5ff31b,U-MASS,163,"План: Перевести тонни в центнери (1 т = 10 ц), потім додати 3 ц.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 16 тонн у центнери: 16 * 10 = 160 ц
+# Додати 3 ц
+answer = 16 * 10 + 3
+```",163
+043f9f,N-MUL-MULTI,5208,"План: Множимо 93 на 56, розкладаючи 56 на 50 + 6, потім додаємо добуток 93 × 50 і 93 × 6.
+
+```python
+from fractions import Fraction
+
+# Обчислення 93 × 56
+# 56 = 50 + 6
+# 93 × 50 = 93 × 5 × 10
+# 93 × 6 = 93 × 6
+# Додамо результати
+
+part1 = 93 * 50
+part2 = 93 * 6
+result = part1 + part2
+
+answer = result
+```",5208
+bf04b7,WORD-2,97,"План: Спочатку обчислимо загальну кількість яблук (4 ящики × 25 яблук), потім віднімемо кількість проданих яблук (3).
+
+```python
+from fractions import Fraction
+
+# Кількість ящиків і яблук у кожному
+boxes = 4
+apples_per_box = 25
+sold_apples = 3
+
+# Загальна кількість яблук
+total_apples = boxes * apples_per_box
+
+# Кількість яблук, що залишилося
+remaining_apples = total_apples - sold_apples
+
+answer = remaining_apples
+```",97
+4f54cf,D-MUL10,7,"План: Щоб помножити десятковий дріб на 100, достатньо перенести кому на два знаки праворуч. У нашому випадку 0,076 × 100 = 7,6.
+
+```python
+from decimal import Decimal
+
+# Множення 0,076 на 100
+value = Decimal('0.076') * 100
+
+# Остаточна відповідь
+answer = int(value)
+```",7.6
+836fe7,N-ORDER,144,"План: Виконуємо множення 12 × 8, потім додаємо результат до 48, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 12 × 8
+multiplication = 12 * 8
+# Додаємо до 48
+result = 48 + multiplication
+answer = result
+```",144
+0eabf9,N-SUB-MULTI,97,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 304 і 207.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 304 - 207
+```",97
+c5c428,U-TIME,789,"План: Перетворити години на хвилини (1 год = 60 хв), потім додати вже є хвилини.
+
+```python
+from fractions import Fraction
+
+# Перетворення 13 годин у хвилини
+hours = 13
+minutes = 9
+
+# 13 годин = 13 * 60 хвилин
+total_minutes = hours * 60 + minutes
+
+answer = total_minutes
+```",789
+015045,D-ADD,11.1,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('8.3')
+b = Decimal('2.8')
+answer = a + b
+```",11.1
+75595a,G-PERIM,42,"План: Якщо периметр квадрата дорівнює 168 м, то довжина сторони дорівнює периметру, поділеному на 4.
+
+```python
+from fractions import Fraction
+
+perimeter = 168
+side = perimeter // 4
+answer = side
+```",42
+ff5c37,N-DIVTEST,3,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 або 5 — це і є числа, діляться на 5. У списку таких чисел — 608, 962, 338, 775, 925. Підрахуємо їх кількість.
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [478, 608, 845, 274, 962, 338, 775, 925]
+
+# Підрахуємо, скільки з них діляться на 5
+count = 0
+for num in numbers:
+    if num % 10 == 0 or num % 10 == 5:
+        count += 1
+
+answer = count
+```",3
+57c7f4,F-REDUCE,10,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Чисельник скороченого дробу і є відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 150/165
+numerator = 150
+denominator = 165
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Чисельник скороченого дробу
+answer = fraction.numerator
+```",10
+5fc816,N-SUB-MULTI,406,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 655 і 249.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 655 - 249
+```",406
+3f592f,P-PCT,144,"План: Перевести 75% у дріб (3/4), помножити на 192 і обчислити результат.
+
+```python
+from fractions import Fraction
+
+# Знайти 75% від 192
+percentage = Fraction(75, 100)
+result = percentage * 192
+answer = int(result)
+```",144
+b464c5,N-ADD-MULTI,622,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 139
+b = 483
+answer = a + b
+```",622
+cb07fc,MOTION,1116,"План: Сума швидкостей двох потягів дорівнює 76 + 110 = 186 км/год. Вони зустрілися через 6 год, тому відстань дорівнює швидкості на час: 186 × 6.
+
+```python
+from fractions import Fraction
+
+# Швидкості потягів у км/год
+speed1 = 76
+speed2 = 110
+
+# Час зустрічі у годинах
+time = 6
+
+# Сума швидкостей
+total_speed = speed1 + speed2
+
+# Відстань = швидкість × час
+distance = total_speed * time
+
+answer = distance
+```",1116
+97e625,EQ-MUL,29,"План: Вираз 7 × x = 203 можна перетворити на x = 203 / 7. Обчислимо це ділення за допомогою дробу, використовуючи Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 7 * x = 203
+x = Fraction(203, 7)
+
+# Остаточна відповідь
+answer = int(x)
+```",29
+61d188,WORD-1,410,"План: Віднімемо час другої дороги від часу першої, щоб знайти різницю.
+
+```python
+from fractions import Fraction
+
+# Часи доріг
+time_first = 692
+time_second = 282
+
+# Різниця
+difference = time_first - time_second
+
+answer = difference
+```",410
+802ed0,P-PCT,520,"План: Якщо 25% маршруту дорівнює 130 км, то весь маршрут становить 130 км поділене на 25% (тобто на 0.25). Це можна обчислити як 130 / 0.25.
+
+```python
+from fractions import Fraction
+
+# 25% = 1/4, тому весь маршрут = 130 / (1/4) = 130 * 4
+distance_part = 130
+percentage_fraction = Fraction(1, 4)
+total_route = distance_part / percentage_fraction
+
+answer = int(total_route)
+```",520
+11cb4e,D-ADD,16.3,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('9.8')
+b = Decimal('6.5')
+answer = a + b
+```",16.3
+abae35,WORD-1,24,"План: Щоб знайти кількість стільців у кожному ряду, потрібно поділити загальну кількість стільців на кількість рядів.
+
+```python
+from fractions import Fraction
+
+total_chairs = 264
+rows = 11
+
+# Ділення цілих чисел — використаємо Fraction для точності
+chairs_per_row = Fraction(total_chairs, rows)
+
+# Остаточна відповідь — ціле число
+answer = int(chairs_per_row)
+```",24
+637c11,N-DIV-MULTI,302,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що результат має бути цілим числом (оскільки 604 ділиться на 2 без остачі).
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 604 на 2
+result = Fraction(604, 2)
+answer = int(result)
+```",302
+47694d,D-MUL10,988300,"План: Щоб помножити десятковий дріб на 1000, достатньо перенести кому на 3 позиції вправо. У нашому випадку 988,3 × 1000 = 988300.
+
+```python
+from decimal import Decimal
+
+# Множення 988.3 на 1000
+value = Decimal('988.3') * 1000
+
+# Остаточна відповідь
+answer = int(value)
+```",988300
+cce719,N-ROUND,501000,"План: Щоб округлити число до сотень, потрібно поділити його на 100, округлити до найближчого цілого (за правилами округлення вгору, якщо залишок ≥ 5), а потім помножити на 100.
+
+```python
+from math import floor
+
+number = 500996
+# Округлення до сотень: ділимо на 100, округлюємо до цілого (за правилами округлення вгору)
+remainder = number % 100
+if remainder >= 50:
+    answer = (number // 100 + 1) * 100
+else:
+    answer = (number // 100) * 100
+```",501000
+212751,EQ-MUL,23,"План: Вираз 9 × x = 207 можна перетворити на x = 207 / 9. Обчислимо це ділення за допомогою дробу, використовуючи Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 9 * x = 207
+x = Fraction(207, 9)
+
+# Остаточна відповідь
+answer = int(x)
+```",23
+2dd9de,G-VOL,64,"План: Об'єм куба обчислюється як куб довжини ребра. Ребро дорівнює 4 м, тому об'єм дорівнює \(4^3 = 64\) м³.
+
+```python
+from fractions import Fraction
+
+# Ребро куба
+edge = 4
+
+# Об'єм куба: edge^3
+volume = edge ** 3
+
+answer = volume
+```",64
+e1dfff,N-DIV-MULTI,703,"План: Використаємо ділення багатоцифрового числа на одноцифрове, з урахуванням точного результату через Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 5624 на 8
+result = Fraction(5624, 8)
+answer = int(result)
+```",703
+e32159,EQ-ADD-SUB,314,"План: Додамо 66 до обох сторін рівняння, щоб знайти x.  
+x = 248 + 66.
+
+```python
+from fractions import Fraction
+
+x = 248 + 66
+answer = x
+```",314
+ded258,D-SUB,3.65,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('9.55')
+b = Decimal('5.9')
+answer = a - b
+```",3.65
+05458f,N-GCD,6,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(30, 54)
+```",6
+cd926f,F-REDUCE,8,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Знаменник скороченого дробу і буде відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 45/120
+numerator = 45
+denominator = 120
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Знаменник скороченого дробу
+answer = fraction.denominator
+```",8
+c6653c,F-MIXED,5,"План: Порівняємо чисельник з знаменником, щоб визначити цілу частину — це кількість разів, коли знаменник міститься у чисельнику. Остача буде залишком після ділення. Ціла частина — це ціла частина від ділення чисельника на знаменник.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 52/9
+numerator = 52
+denominator = 9
+
+# Виділимо цілу частину
+whole_part = numerator // denominator
+
+# Остаточна відповідь — ціла частина
+answer = whole_part
+```",5
+f69e75,N-POWER,234,"План: Обчисли степінь 3 в п'ятому степені (3⁵) і відніми від нього 9.
+
+```python
+from fractions import Fraction
+
+# Обчислення 3^5
+stepen = 3 ** 5
+
+# Віднімання 9
+answer = stepen - 9
+```",234
+1878c0,N-ORDER,138,"План: Виконуємо множення 11 × 7, потім додаємо результат до 61, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 11 × 7
+multiplication = 11 * 7
+# Додаємо до 61
+result = 61 + multiplication
+answer = result
+```",138
+4b5c1a,N-ADD-MULTI,951,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 339
+b = 612
+answer = a + b
+```",951
+202cb1,N-MUL-MULTI,1725,"План: Множимо 75 на 23, розкладаючи 23 на 20 + 3, тоді 75 × 23 = 75 × (20 + 3) = 75 × 20 + 75 × 3. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 75 × 23
+# 23 = 20 + 3
+# 75 × 23 = 75 × 20 + 75 × 3
+
+part1 = 75 * 20
+part2 = 75 * 3
+result = part1 + part2
+
+answer = result
+```",1725
+a981dd,N-DIVREM,7,"План: Використаємо ділення з остачею, де остача — це значення, що залишається після ділення 183 на 11.
+
+```python
+from fractions import Fraction
+
+# Ділення 183 на 11 з остачею
+quotient = 183 // 11
+remainder = 183 - (quotient * 11)
+
+answer = remainder
+```",7
+e38161,WORD-2,470,"План: Спочатку віднімемо 197 см від загальної довжини, потім віднімемо ще 231 см від результату.
+
+```python
+from fractions import Fraction
+
+# Загальна довжина стрічки
+total_length = 898
+
+# Перший відрізок
+first_cut = 197
+
+# Другий відрізок
+second_cut = 231
+
+# Обчислюємо залишок
+remaining = total_length - first_cut - second_cut
+
+answer = remaining
+```",470
+19cada,N-MUL-MULTI,6336,"План: Множимо 88 на 72, розкладаючи 72 на 70 + 2, тоді 88 × 72 = 88 × (70 + 2) = 88 × 70 + 88 × 2. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 88 × 72
+# 72 = 70 + 2
+# 88 × 72 = 88 × 70 + 88 × 2
+part1 = 88 * 70
+part2 = 88 * 2
+result = part1 + part2
+
+answer = result
+```",6336
+5ec8df,EQ-MUL,324,"План: Щоб знайти x, помножимо обидві частини рівняння на 12.  
+x = 27 * 12.
+
+```python
+from fractions import Fraction
+
+x = 27 * 12
+answer = x
+```",324
+63989a,N-SUB-MULTI,213,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 942 і 729.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 942 - 729
+```",213
+88615e,MOTION,4,"План: Щоб знайти час, ділимо відстань на швидкість: \( t = \frac{S}{v} \). У цьому випадку \( S = 12 \) км і \( v = 3 \) км/год.
+
+```python
+from fractions import Fraction
+
+S = 12
+v = 3
+
+t = Fraction(S, v)
+answer = int(t)
+```",4
+b5fc68,D-ADD,12.3,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('2.8')
+b = Decimal('9.5')
+answer = a + b
+```",12.3
+19ba38,AVG,24,"План: Сума температур ділиться на кількість днів для знаходження середньої температури.
+
+```python
+from fractions import Fraction
+
+temperatures = [25, 29, 18]
+n = len(temperatures)
+total = sum(temperatures)
+average = Fraction(total, n)
+answer = int(average)
+```",24
+731258,AVG,51,"План: Додати всі числа і поділити на кількість чисел (4). Остаточну відповідь записати у змінну answer.
+
+```python
+from fractions import Fraction
+
+# Числа
+numbers = [48, 47, 56, 53]
+
+# Сума чисел
+total = sum(numbers)
+
+# Кількість чисел
+count = len(numbers)
+
+# Середнє арифметичне
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",51
+c6b667,U-LEN,50000,"План:  
+1 м = 1000 мм, тому 50 м = 50 × 1000 мм.  
+
+```python
+from fractions import Fraction
+
+# Переведення 50 метрів у міліметри
+metres = 50
+mm_per_metre = 1000
+answer = metres * mm_per_metre
+```",50000
+c6c8cf,WORD-2,29,"План: Спочатку віднімемо 118 см від загальної довжини, потім віднімемо ще 61 см від результату.
+
+```python
+from fractions import Fraction
+
+# Загальна довжина стрічки
+total_length = 208
+
+# Перший відрізок
+first_cut = 118
+
+# Другий відрізок
+second_cut = 61
+
+# Обчислюємо залишок
+remaining = total_length - first_cut - second_cut
+
+answer = remaining
+```",29
+f87437,EQ-MUL,7,"План: Знайдемо х з рівняння 63 : x = 9, помножимо обидві частини на х і поділимо 63 на 9.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 63 : x = 9
+# x = 63 / 9
+x = Fraction(63) / Fraction(9)
+
+# Остаточна відповідь
+answer = int(x)
+```",7
+a4e03f,N-MUL-MULTI,8281,"План: Множимо 169 на 49, розкладаючи 49 на 50 - 1, тоді 169 × 49 = 169 × (50 - 1) = 169 × 50 - 169 × 1. Обчислюємо кожен доданок і віднімаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 169 × 49
+# 49 = 50 - 1
+# 169 × 49 = 169 × (50 - 1) = 169 × 50 - 169 × 1
+part1 = 169 * 50
+part2 = 169 * 1
+result = part1 - part2
+
+answer = result
+```",8281
+1eef61,N-ORDER,56,"План: Виконуємо множення 18 × 3, потім віднімаємо результат від 110, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 18 × 3
+multiplication = 18 * 3
+
+# Виконуємо віднімання
+result = 110 - multiplication
+
+answer = result
+```",56
+320be3,D-ADD,12.1,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('2.8')
+b = Decimal('9.3')
+answer = a + b
+```",12.1
+1a6688,N-LCM,160,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 40 і 32 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 40
+b = 32
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",160
+f0248f,N-POWER,10,"План: Обчисли степінь 4 в квадраті (4²) і відніми від нього 6.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 4 в квадраті та віднімання 6
+result = 4**2 - 6
+answer = result
+```",10
+5b9a38,N-GCD,10,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(70, 30)
+```",10
+e58af8,N-ROUND,99000,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000, округлити до найближчого цілого (за правилами округлення до тисяч — залишок < 5 — відкидаємо, > 5 — додаємо), і помножити на 1000.
+
+```python
+from math import floor
+
+number = 99432
+# Округлення до тисяч: ділимо на 1000, округлюємо до цілого (залишок < 5 — відкидаємо)
+remainder = number % 1000
+if remainder < 500:
+    answer = (number // 1000) * 1000
+elif remainder >= 500:
+    answer = ((number // 1000) + 1) * 1",99000
+9604bf,D-SUB,7.66,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('15.16')
+b = Decimal('7.5')
+answer = a - b
+```",7.66
+9297d6,N-MUL-MULTI,23016,"План: Множимо 411 на 56, розкладаючи 56 на 50 + 6, потім додаємо результати.
+
+```python
+from fractions import Fraction
+
+# Обчислення 411 × 56
+# 56 = 50 + 6
+# 411 × 50 = 411 × 5 × 10
+# 411 × 6 = 411 × 6
+# Додамо результати
+
+result_50 = 411 * 50
+result_6 = 411 * 6
+total = result_50 + result_6
+
+answer = total
+```",23016
+ac6856,D-MUL10,60.47,"План: Щоб поділити десяткове число на 10, достатньо змістити кому на одну позицію вліво. Це можна зробити, використовуючи ділення на 10 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення ділення 604,7 на 10
+result = Decimal('604.7') / 10
+
+# Остаточна відповідь
+answer = float(result)
+```",60.47
+ffb95f,G-VOL,648,"План: Об'єм прямокутного паралелепіпеда обчислюється як добуток довжини, шириної і висоти. У цьому випадку всі сторони — цілі числа, тому просто перемножаємо їх.
+
+```python
+from fractions import Fraction
+
+# Дані
+length = 6
+width = 9
+height = 12
+
+# Обчислення об'єму
+volume = length * width * height
+
+# Остаточна відповідь
+answer = volume
+```",648
+914fe8,N-ORDER,87,"План: Виконуємо множення 9 × 8, потім додаємо результат до 15, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 9 × 8
+multiplication = 9 * 8
+# Додаємо до 15
+result = 15 + multiplication
+answer = result
+```",87
+bea757,EQ-MUL,30,"План: Знайдемо х з рівняння 180 : x = 6, тобто x = 180 / 6. Виконаємо ділення з використанням Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння 180 : x = 6
+# x = 180 / 6
+x = Fraction(180) / Fraction(6)
+
+# Остаточна відповідь
+answer = int(x)
+```",30
+3a4a7d,U-TIME,1057,"План: Перетворити хвилини на секунди (17 хв = 17 × 60 с), додати 37 секунд, отримати загальну кількість секунд.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Перетворення 17 хвилин у секунди
+minutes_to_seconds = 17 * 60
+# Додати 37 секунд
+total_seconds = minutes_to_seconds + 37
+
+answer = total_seconds
+```",1057
+8df5db,F-REDUCE,5,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Чисельник скороченого дробу і є відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 30/72
+numerator = 30
+denominator = 72
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Чисельник скороченого дробу
+answer = fraction.numerator
+```",5
+76542d,D-MUL10,20.7,"План: Щоб поділити десятковий дріб на 10, достатньо змістити кому на одну позицію вліво. Це можна зробити, використовуючи ділення на 10 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення 207 : 10
+result = Decimal('207') / Decimal('10')
+
+# Остаточна відповідь
+answer = int(result * 10) / 10  # Округлення до десятих, але тут відповідь точна
+answer = float(result)
+```",207/10
+a0bda4,F-REDUCE,7,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Чисельник скороченого дробу і є відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 140/200
+numerator = 140
+denominator = 200
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Чисельник скороченого дробу
+answer = fraction.numerator
+```",7
+484e90,F-MIXED,2/3,"План:  
+1. Поділити 32 на 3, щоб знайти цілу частину та залишок.  
+2. Дробова частина — це залишок, поділений на 3.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 32/3
+numerator = 32
+denominator = 3
+
+# Знаходимо цілу частину та залишок
+whole_part = numerator // denominator
+remainder = numerator % denominator
+
+# Дробова частина — залишок, поділений на знаменник
+fractional_part = Fraction(remainder, denominator)
+
+# Відповідь — дробова частина
+answer = fractional_part
+```",2/3
+35c49c,U-LEN,250,"План:  
+1 см = 10 мм, тому 25 см = 25 × 10 мм = 250 мм.
+
+```python
+from fractions import Fraction
+
+# Переведення 25 см у міліметри
+cm = 25
+mm = cm * 10
+
+answer = mm
+```",250
+f655f7,U-LEN,360,"План:  
+1 дм = 10 см, тому 36 дм = 36 × 10 см.  
+
+```python
+from fractions import Fraction
+
+# Переведення 36 дм у сантиметри
+# 1 дм = 10 см
+dm_to_cm = 10
+answer = 36 * dm_to_cm
+```",360
+02f0ee,N-ADD-MULTI,1633,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 806
+b = 827
+answer = a + b
+```",1633
+e0ce74,U-LEN,250,"План:  
+1 дм = 10 см, тому 25 дм = 25 × 10 = 250 см.
+
+```python
+from fractions import Fraction
+
+# Переведення 25 дм у сантиметри
+# 1 дм = 10 см
+dm_to_cm = 10
+answer = 25 * dm_to_cm
+```",250
+2c19d5,U-LEN,20,"План:  
+1 дм = 10 см, тому 2 дм = 2 × 10 = 20 см.
+
+```python
+from fractions import Fraction
+
+# Переведення 2 дм у сантиметри
+dm = 2
+cm = dm * 10
+
+answer = cm
+```",20
+1c3e16,N-GCD,16,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(48, 112)
+```",16
+02ebb8,N-MUL-MULTI,1881,"План: Множимо 19 на 99, використовуючи розклад 99 на 100 - 1, тоді 19 × 99 = 19 × (100 - 1) = 19 × 100 - 19 × 1. Обчислюємо кожен доданок окремо, потім віднімаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 19 × 99
+# 99 = 100 - 1
+# 19 × 99 = 19 × (100 - 1) = 19 × 100 - 19 × 1
+result_100 = 19 * 100
+result_1 = 19 * 1
+answer = result_100 - result_1
+```",1881
+1cf65d,N-DIVREM,7,"План: Щоб знайти неповну частку від ділення 36 на 5, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 36 на 5 з остачею
+a = 36
+b = 5
+quotient = a // b
+
+answer = quotient
+```",7
+0ec0e2,N-SUB-MULTI,3,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між числами.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 641 - 638
+```",3
+146b10,F-REDUCE,7,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Знаменник скороченого дробу і буде відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 12/42
+numerator = 12
+denominator = 42
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Знаменник скороченого дробу
+answer = fraction.denominator
+```",7
+301d28,G-AREA,23,"План: Оскільки площа квадрата дорівнює квадрату довжини сторони, то довжина сторони обчислюється як квадратний корінь з площі. Площа 529 см² — це повний квадрат (23²), тому сторона дорівнює 23 см.
+
+```python
+from math import sqrt
+
+area = 529
+side = int(sqrt(area))
+answer = side
+```",23
+71074e,MOTION,63,"План: Щоб знайти швидкість, ділимо відстань на час: 252 км / 4 год.
+
+```python
+from fractions import Fraction
+
+distance = 252
+time = 4
+
+speed = Fraction(distance, time)
+answer = int(speed)
+```",63
+80ab2e,N-DIVREM,27,"План: Щоб знайти неповну частку від ділення 83 на 3, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 83 на 3 з остачею
+a = 83
+b = 3
+quotient = a // b
+
+answer = quotient
+```",27
+1d244a,WORD-2,327,"План: Спочатку віднімемо 89 см від загальної довжини, потім віднімемо ще 209 см від результату.
+
+```python
+from fractions import Fraction
+
+# Загальна довжина стрічки
+total_length = 625
+
+# Перший відрізок
+first_cut = 89
+
+# Другий відрізок
+second_cut = 209
+
+# Обчислюємо залишок
+remaining = total_length - first_cut - second_cut
+
+answer = remaining
+```",327
+c32fb1,WORD-2,128,"План: Спочатку обчислимо загальну кількість стільців у залі (рядів × стільців у ряду), потім віднімемо кількість вільних стільців, щоб знайти зайняті.
+
+```python
+from fractions import Fraction
+
+# Кількість рядів і стільців у ряду
+rows = 12
+seats_per_row = 16
+
+# Загальна кількість стільців
+total_seats = rows * seats_per_row
+
+# Вільні стільці
+free_seats = 64
+
+# Зайняті стільці
+occupied_seats = total_seats - free_seats
+
+answer = occupied_seats
+```",128
+efa4f9,N-SUB-MULTI,245,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 740 і 495.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 740 - 495
+```",245
+f59d39,N-ROUND,120,"План: Щоб округлити число до десятків, потрібно поділити його на 10, округлити до найближчого цілого (за правилами округлення до десятків — якщо залишок ≥ 5, то додамо 1), потім помножити на 10.
+
+```python
+from math import floor
+
+number = 118
+# Округлення до десятків: ділимо на 10, округлюємо до цілого (залишок ≥ 5 — додамо 1)
+remainder = number % 10
+if remainder >= 5:
+    answer = (number // 10 + 1) * 10
+else:
+    answer = (number // 10) * 10
+```",120
+24921c,F-REDUCE,4,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Знаменник скороченого дробу і буде відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 4/16
+numerator = 4
+denominator = 16
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Знаменник скороченого дробу
+answer = fraction.denominator
+```",4
+10481d,N-DIV-MULTI,8509,"План: Використаємо ділення багатоцифрового числа на одноцифрове, з урахуванням точного результату через Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 25527 на 3
+result = Fraction(25527, 3)
+answer = int(result)
+```",8509
+158a59,WORD-2,68,"План: Спочатку обчислимо кількість яблук у пакетах (12 × 4), потім додамо окремі 20 яблук.
+
+```python
+from fractions import Fraction
+
+# Кількість яблук у пакетах
+apples_in_bags = 12 * 4
+# Окремі яблука
+extra_apples = 20
+# Всього яблук
+total_apples = apples_in_bags + extra_apples
+
+answer = total_apples
+```",68
+dc6438,F-REDUCE,12,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника дробу 12/48, це і буде відповідь.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+# Дріб 12/48
+numerator = 12
+denominator = 48
+
+# Знаходимо НСД
+common_divisor = gcd(numerator, denominator)
+
+answer = common_divisor
+```",12
+0452cb,U-LEN,1234,"План: Перевести метри в сантиметри (1 м = 100 см), потім додати вже є відомі сантиметри.
+
+```python
+from fractions import Fraction
+
+# Переведення 12 м у сантиметри
+metres_to_cm = 12 * 100
+# Додати 34 см
+total_cm = metres_to_cm + 34
+
+answer = total_cm
+```",1234
+1447cc,EQ-ADD-SUB,293,"План: Віднімемо 76 від 369, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння: 76 + x = 369
+x = 369 - 76
+
+answer = x
+```",293
+7c57ae,N-GCD,14,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(70, 56)
+```",14
+458a92,U-TIME,668,"План: Перетворити години на хвилини (1 год = 60 хв), потім додати вже є хвилини.
+
+```python
+from fractions import Fraction
+
+# Перетворення 11 годин у хвилини
+hours = 11
+minutes = 8
+
+# 11 годин = 11 * 60 хвилин
+total_minutes = hours * 60 + minutes
+
+answer = total_minutes
+```",668
+7ec9cb,N-DIVREM,11,"План: Щоб знайти неповну частку від ділення 34 на 3, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 34 на 3 з остачею
+a = 34
+b = 3
+quotient = a // b
+
+answer = quotient
+```",11
+5bd247,N-DIV-MULTI,308,"План: Використаємо ділення цілого числа на інше, з урахуванням того, що результат має бути цілим числом (оскільки 616 ділиться на 2 без остачі).
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 616 на 2
+result = Fraction(616, 2)
+answer = int(result)
+```",308
+52cdc0,U-MASS,13700,"План: Перевести тонни в кілограми (1 т = 1000 кг), потім додати 700 кг.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 13 тонн у кілограми
+tons_to_kg = 13 * 1000
+# Додати 700 кг
+total_kg = tons_to_kg + 700
+
+answer = total_kg
+```",13700
+5366ec,N-SUB-MULTI,319,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 600 і 281.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 600 - 281
+```",319
+790edb,N-DIVTEST,2,"**План:**  
+Перевіримо, які з чисел діляться на 3, використовуючи ознаку подільності на 3 — сума цифр числа має бути дільною на 3.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+def sum_of_digits(n):
+    return sum(int(digit) for digit in str(n))
+
+numbers = [707, 612, 817, 268, 334, 427, 106, 324]
+count = 0
+
+for num in numbers:
+    if sum_of_digits(num) % 3 == 0:
+        count += 1
+
+answer = count
+```",2
+9b3be0,N-GCD,14,"План: Використаємо алгоритм Евкліда для знаходження НСД двох чисел — повторно ділимо більше число на менше, доки не отримаємо залишок 0. Останнє ненульове ділення і є НСД.
+
+```python
+from math import gcd
+
+answer = gcd(112, 42)
+```",14
+ecbf31,N-DIVREM,2,"План: Використаємо ділення з остачею, де остача — це значення, що залишається після ділення 92 на 3.
+
+```python
+from fractions import Fraction
+
+# Ділення 92 на 3 з остачею
+quotient = 92 // 3
+remainder = 92 - (quotient * 3)
+
+answer = remainder
+```",2
+7b0dc7,N-ORDER,30,"План: Виконуємо множення 8 × 3, потім віднімаємо результат від 54, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 8 × 3
+multiplication = 8 * 3
+
+# Виконуємо віднімання
+result = 54 - multiplication
+
+answer = result
+```",30
+b5ab3e,N-LCM,48,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 6 і 16 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 6
+b = 16
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",48
+70706a,U-LEN,43,"План: Потрібно перетворити сантиметри в метри, знаючи, що 100 см = 1 м. Поділимо 4300 на 100.
+
+```python
+from fractions import Fraction
+
+# Перетворення 4300 см у метри
+cm = 4300
+metri = Fraction(cm, 100)
+
+# Остаточна відповідь
+answer = int(metri)
+```",43
+83f713,N-ROUND,774800,"План: Щоб округлити число до сотень, потрібно поділити його на 100, округлити до найближчого цілого (за правилами округлення вгору, якщо залишок ≥ 5), а потім помножити на 100.
+
+```python
+from math import floor
+
+number = 774802
+# Округлення до сотень: ділимо на 100, округлюємо до цілого (за правилами округлення вгору)
+remainder = number % 100
+if remainder >= 50:
+    answer = (number // 100 + 1) * 100
+else:
+    answer = (number // 100) * 100
+```",774800
+4a939d,N-DIVREM,24,"План: Щоб знайти неповну частку від ділення 193 на 8, виконаємо ділення з остачею, де неповна частка — це ціла частина від ділення. Використаємо цілочисельне ділення (цілочисельне ділення в Python відповідає неповній частці).
+
+```python
+from math import floor
+
+# Ділення 193 на 8 з остачею
+a = 193
+b = 8
+quotient = a // b
+
+answer = quotient
+```",24
+5e933f,N-ORDER,2,"План: Виконуємо множення 14 × 7, потім віднімаємо результат від 100, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 14 × 7
+multiplication = 14 * 7
+
+# Віднімаємо від 100
+result = 100 - multiplication
+
+answer = result
+```",2
+e87c72,P-PCT,39,"План: Знайдемо 5% від 780, помноживши 780 на 5 і поділивши на 100. Використаємо дробове представлення для точності.
+
+```python
+from fractions import Fraction
+
+# Знаходимо 5% від 780
+percentage = Fraction(5, 100) * 780
+answer = int(percentage)
+```",39
+6e35de,N-DIVTEST,2,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 (тобто діляться на 10). Такі числа — 380 і 805.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [193, 380, 784, 805, 261, 778, 470, 319]
+
+# Перевірка, які діляться на 10 (закінчуються на 0)
+count = 0
+for num in numbers:
+    if str(num).endswith('0'):
+        count += 1
+
+answer = count
+```",2
+571635,N-POWER,324,"План: Обчислимо степінь числа 18 в квадраті, тобто 18 × 18.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 18 в квадраті
+answer = 18 * 18
+```",324
+4ba535,N-DIVREM,2,"План: Використаємо ділення з остачею, де остача — це значення, що залишається після ділення 54 на 4.
+
+```python
+from fractions import Fraction
+
+# Ділення 54 на 4 з остачею
+quotient = 54 // 4
+remainder = 54 - (quotient * 4)
+
+answer = remainder
+```",2
+89be9c,N-ADD-MULTI,1701,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 886
+b = 815
+answer = a + b
+```",1701
+c1e61f,U-MASS,17000,"План:  
+1 тонна = 1000 кілограмів, тому 17 т = 17 × 1000 кг.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 17 тонн у кілограми
+tons = 17
+kilograms = tons * 1000
+
+answer = kilograms
+```",17000
+93a83c,AVG,19,"План: Сума довжин тіні ділиться на кількість днів для знаходження середнього арифметичного.
+
+```python
+from fractions import Fraction
+
+# Довжини тіні в сантиметрах
+lengths = [23, 14, 20]
+
+# Обчислюємо суму та ділимо на кількість днів
+total = sum(lengths)
+count = len(lengths)
+average = Fraction(total, count)
+
+# Остаточна відповідь
+answer = int(average)
+```",19
+8dfe3a,N-ROUND,37,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000 і округлити до найближчого цілого, використовуючи цілочисельне ділення.
+
+```python
+from math import floor
+
+number = 37669
+# Округлення до тисяч — ділимо на 1000 і округлюємо до цілого
+answer = int(number / 1000)
+```",38000
+6f797e,N-DIVTEST,4,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 або 5 — це і є числа, діляться на 5. У списку таких чисел — 520 і 745.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [428, 145, 855, 464, 367, 745, 520, 997]
+
+# Підрахуємо, скільки з них діляться на 5
+count = 0
+for num in numbers:
+    if num % 10 == 0 or num % 10 == 5:
+        count += 1
+
+answer = count
+```",4
+ad2996,N-LCM,72,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 8 і 36 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 8
+b = 36
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",72
+1b3aaf,N-ORDER,119,"План: Виконуємо множення 14 × 5, потім додаємо результат до 49, враховуючи порядок дій (множення перед додаванням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 14 × 5
+multiplication = 14 * 5
+# Додаємо до 49
+result = 49 + multiplication
+answer = result
+```",119
+2edc49,D-ADD,5.4,"План: Додамо два десяткові дроби за допомогою Decimal для точного обчислення.
+
+```python
+from decimal import Decimal
+
+a = Decimal('3.5')
+b = Decimal('1.9')
+answer = a + b
+```",5.4
+b3eff5,P-PCT,159,"План: Обчислимо 20% від ціни товару, використовуючи дріб 20/100 та множення на ціну.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Ціна товару
+price = 795
+
+# Знижка 20%
+discount_fraction = Fraction(20, 100)
+discount_amount = discount_fraction * price
+
+# Остаточна відповідь
+answer = int(discount_amount)
+```",159
+5d64fb,WORD-1,48,"План: Множимо ціну одного квитка на кількість квитків.  
+
+```python
+from fractions import Fraction
+
+# Ціна одного квитка
+price_per_ticket = 12
+
+# Кількість квитків
+tickets = 4
+
+# Обчислюємо загальну вартість
+total_cost = price_per_ticket * tickets
+
+answer = total_cost
+```",48
+1bd785,WORD-2,88,"План: Спочатку обчислимо загальну кількість книжок на всіх полицях (5 × 22), потім віднімемо кількість книжок, які у читачів (22).
+
+```python
+from fractions import Fraction
+
+# Кількість полиць і книжок на кожній
+polys = 5
+books_per_poly = 22
+
+# Загальна кількість книжок
+total_books = polys * books_per_poly
+
+# Книжки у читачів
+books_in_use = 22
+
+# Книжки, що залишилися
+remaining_books = total_books - books_in_use
+
+answer = remaining_books
+```",88
+f85e9b,N-MUL-MULTI,29952,"План: Множимо 468 на 64, розкладаючи 64 на 60 + 4, тоді 468 × 64 = 468 × (60 + 4) = 468 × 60 + 468 × 4. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 468 × 64
+# 64 = 60 + 4
+# 468 × 64 = 468 × 60 + 468 × 4
+
+part1 = 468 * 60
+part2 = 468 * 4
+result = part1 + part2
+
+answer = result
+```",29952
+50e98d,N-SUB-MULTI,107,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 254 і 147.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 254 - 147
+```",107
+a41f7a,D-SUB,6.55,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('23.15')
+b = Decimal('16.6')
+answer = a - b
+```",6.55
+af2c91,WORD-1,248,"План: Множимо кількість олівців у коробці на кількість коробок.  
+
+```python
+from fractions import Fraction
+
+# Кількість олівців у коробці
+olivci_per_box = 31
+# Кількість коробок
+boxes = 8
+
+# Обчислюємо загальну кількість олівців
+total_olivci = olivci_per_box * boxes
+
+answer = total_olivci
+```",248
+6a24b2,N-ORDER,42,"План: Виконуємо множення 12 × 7, потім віднімаємо результат від 126, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 12 × 7
+multiplication = 12 * 7
+
+# Виконуємо віднімання
+result = 126 - multiplication
+
+answer = result
+```",42
+d371a2,N-ROUND,700,"План: Щоб округлити число до сотень, потрібно поділити його на 100, округлити до найближчого цілого (за правилами округлення вгору, якщо залишок ≥ 5), а потім помножити на 100.
+
+```python
+from math import floor
+
+number = 737
+# Округлення до сотень: ділимо на 100, округлюємо до цілого (за правилами округлення вгору)
+remainder = number % 100
+if remainder >= 50:
+    answer = (number // 100 + 1) * 100
+else:
+    answer = (number // 100) * 100
+```",700
+baea42,U-TIME,2340,"План:  
+1 хвилина = 60 секунд, тому 39 хв = 39 × 60 секунд.  
+
+```python
+from fractions import Fraction
+
+# Переведення 39 хвилин у секунди
+minutes = 39
+seconds = minutes * 60
+
+answer = seconds
+```",2340
+ea01b4,WORD-1,443,"План: Додати кількість яблук з першої і другої яблунь.  
+
+```python
+from fractions import Fraction
+
+# Кількість яблук з першої і другої яблунь
+apples_first = 124
+apples_second = 319
+
+# Загальна кількість яблук
+total_apples = apples_first + apples_second
+
+answer = total_apples
+```",443
+60581c,N-ADD-MULTI,1053,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 558
+b = 495
+answer = a + b
+```",1053
+edf178,U-MASS,3442,"План: Перевести кілограми в грами (1 кг = 1000 г), потім додати 442 г.  
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Переведення 3 кг у грами
+kg_to_grams = 3 * 1000
+# Додати 442 г
+total_grams = kg_to_grams + 442
+
+answer = total_grams
+```",3442
+cabe9d,U-TIME,360,"План:  
+1 хвилина = 60 секунд, тому 6 хв = 6 × 60 секунд.  
+
+```python
+from fractions import Fraction
+
+# Переведення 6 хвилин у секунди
+minutes = 6
+seconds = minutes * 60
+
+answer = seconds
+```",360
+d884d5,N-DIVTEST,,"**План:**  
+Перевіримо, які з чисел закінчуються на 0 або 5 — це і є числа, діляться на 5. У списку таких чисел — 753 (ні), 942 (ні), 665 (ні), 182 (ні), 431 (ні), 669 (ні), 196 (ні), 332 (ні). Отже, жодне з чисел не ділиться на 5.
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [753, 942, 665, 182, 431, 669, 196, 332]
+
+# Перевірка, які діляться на 5 (закінчуються на 0 або 5)
+count = 0
+for num in numbers",1
+f54cd1,N-ROUND,27000,"План: Щоб округлити число до тисяч, потрібно поділити його на 1000, округлити до найближчого цілого (за правилами округлення до тисяч — залишок < 5 — відкидаємо, > 5 — додаємо 1), і помножити на 1000.
+
+```python
+from math import floor
+
+number = 27457
+# Округлення до тисяч: ділимо на 1000, округлюємо до цілого (залишок < 5 — відкидаємо)
+remainder = number % 1000
+if remainder < 5:
+    answer = (number // 1000) * 1000
+else:
+    answer = ((number // 1000) + 1) * 1000
+```",27000
+16a3d8,MOTION,52,"План: Щоб знайти швидкість, ділимо відстань на час: 104 км / 2 год = 52 км/год.
+
+```python
+from fractions import Fraction
+
+# Відстань та час
+distance = 104
+time = 2
+
+# Обчислення швидкості
+speed = distance / time
+
+# Остаточна відповідь
+answer = int(speed)
+```",52
+c73c8f,N-POWER,16,"План: Обчислимо степінь числа 4 в квадраті, тобто 4 × 4.
+
+```python
+from fractions import Fraction
+
+# Обчислення степеня 4 в квадраті
+answer = 4 * 4
+```",16
+45e8f7,D-SUB,15.72,"План: Віднімемо дві десяткові дроби за допомогою Decimal, щоб зберегти точність.  
+
+```python
+from decimal import Decimal
+
+a = Decimal('17.12')
+b = Decimal('1.4')
+answer = a - b
+```",15.72
+ccd2fa,N-DIVTEST,3,"**План:**  
+Перевіримо, які з чисел парні (діляться на 2), оскільки число ділиться на 2 тоді і тільки тоді, коли його остання цифра парна.  
+
+```python
+from fractions import Fraction
+
+# Список чисел
+numbers = [290, 581, 336, 875, 429, 956, 743, 781]
+
+# Підрахуємо, скільки з них діляться на 2
+count = 0
+for num in numbers:
+    if num % 2 == 0:
+        count += 1
+
+answer = count
+```",3
+e6b3e0,F-REDUCE,1,"План: Знайдемо найбільший спільний дільник (НСД) чисельника і знаменника, потім поділимо обидва на НСД, щоб скоротити дріб. Чисельник скороченого дробу і є відповіддю.
+
+```python
+from fractions import Fraction
+
+# Дано дріб 8/24
+numerator = 8
+denominator = 24
+
+# Скорочуємо дріб
+fraction = Fraction(numerator, denominator)
+
+# Чисельник скороченого дробу
+answer = fraction.numerator
+```",1
+0b8366,D-MUL10,0.001012,"План: Щоб поділити десятковий дріб на 1000, достатньо змістити кому на три позиції вліво. Це можна зробити, використовуючи ділення на 1000 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення ділення 1,012 на 1000
+result = Decimal('1.012') / Decimal('1000')
+
+# Остаточна відповідь
+answer = float(result)
+```",0.001012
+579dec,EQ-ADD-SUB,372,"План: Додамо 64 до обох сторін рівняння, щоб знайти x.  
+x = 308 + 64.
+
+```python
+from fractions import Fraction
+
+x = 308 + 64
+answer = x
+```",372
+d43cc5,N-MUL-MULTI,2205,"План: Множимо 63 на 35, розкладаючи 35 на 30 + 5, потім додаємо результати.
+
+```python
+from fractions import Fraction
+
+# Обчислення 63 × 35
+# 35 = 30 + 5
+# 63 × 35 = 63 × (30 + 5) = 63 × 30 + 63 × 5
+result_30 = 63 * 30
+result_5 = 63 * 5
+total = result_30 + result_5
+
+answer = total
+```",2205
+b5828d,N-LCM,320,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 40 і 64 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 40
+b = 64
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",320
+dd6131,N-LCM,192,"План:  
+1. Знайдемо найбільший спільний дільник (НСД) чисел 64 і 24 за допомогою алгоритму Евкліда.  
+2. Використаємо формулу НСК = (a × b) / НСД для знаходження найменшого спільного кратного.
+
+```python
+from math import gcd
+from fractions import Fraction
+
+a = 64
+b = 24
+
+# Знаходимо НСД
+hcf = gcd(a, b)
+
+# Обчислюємо НСК
+lcm = (a * b) // hcf
+
+answer = lcm
+```",192
+236204,G-VOL,96,"План: Об'єм прямокутного паралелепіпеда обчислюється як добуток довжини, шириної і висоти. У цьому випадку всі сторони — цілі числа, тому просто перемножаємо їх.
+
+```python
+from fractions import Fraction
+
+# Дані
+length = 12
+width = 2
+height = 4
+
+# Обчислення об'єму
+volume = length * width * height
+
+# Остаточна відповідь
+answer = volume
+```",96
+4bcb0e,U-TIME,1066,"План: Перетворити години на хвилини (1 год = 60 хв), потім додати вже є хвилини.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Перетворення 17 годин у хвилини
+hours = 17
+minutes = 46
+
+# 17 годин = 17 * 60 хвилин
+total_minutes = hours * 60 + minutes
+
+answer = total_minutes
+```",1066
+faa13e,N-DIV-MULTI,9307,"План: Використаємо ділення багатоцифрового числа на одноцифрове, з урахуванням точного результату через Fraction для точності.
+
+```python
+from fractions import Fraction
+
+# Обчислення ділення 27921 на 3
+result = Fraction(27921, 3)
+answer = int(result)
+```",9307
+db813e,N-SUB-MULTI,227,"План: Виконаємо віднімання двох багатоцифрових чисел стовпчиком, використовуючи стандартні правила віднімання. Остаточна відповідь — різниця між 332 і 105.
+
+```python
+from fractions import Fraction
+
+# Виконуємо віднімання
+answer = 332 - 105
+```",227
+ed1d9d,N-ADD-MULTI,1552,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 797
+b = 755
+answer = a + b
+```",1552
+6aad3d,U-LEN,200,"План:  
+1 метр = 100 сантиметрів, тому 2 м = 2 × 100 = 200 см.
+
+```python
+from fractions import Fraction
+
+# Переведення 2 метрів у сантиметри
+metres = 2
+centimetres = metres * 100
+
+answer = centimetres
+```",200
+6933df,G-AREA,3,"План: Оскільки площа квадрата дорівнює квадрату довжини сторони, то довжина сторони обчислюється як квадратний корінь з площі. Площа 9 м², тому сторона дорівнює √9 = 3 м.
+
+```python
+from math import sqrt
+
+area = 9
+side = int(sqrt(area))
+answer = side
+```",3
+c4d433,EQ-MUL,200,"План: Щоб знайти x, помножимо обидві частини рівняння на 10.  
+x = 20 * 10.
+
+```python
+from fractions import Fraction
+
+x = 20 * 10
+answer = x
+```",200
+706478,U-LEN,29,"План:  
+1 мм = 0,1 см, тому 290 мм = 290 × 0,1 см = 29 см.
+
+```python
+from fractions import Fraction
+
+# Переведення 290 мм у сантиметри
+mm = 290
+cm = mm * Fraction(1, 10)
+
+answer = int(cm)
+```",29
+bcc1a9,N-MUL-MULTI,4992,"План: Множимо 96 на 52, розкладаючи 52 на 50 + 2, тоді 96 × 52 = 96 × (50 + 2) = 96 × 50 + 96 × 2. Обчислюємо кожен доданок окремо, потім додаємо.
+
+```python
+from fractions import Fraction
+
+# Обчислення 96 × 52
+# 52 = 50 + 2
+# 96 × 52 = 96 × 50 + 96 × 2
+part1 = 96 * 50
+part2 = 96 * 2
+result = part1 + part2
+
+answer = result
+```",4992
+538689,F-MIXED,12,"План: Порівняємо чисельник з знаменником, щоб визначити цілу частину — це кількість разів, коли знаменник міститься у чисельнику. Остача буде залишком після ділення. Ціла частина — це ціла частина від ділення чисельника на знаменник.
+
+```python
+from fractions import Fraction
+
+# Неправильний дріб 145/12
+numerator = 145
+denominator = 12
+
+# Виділимо цілу частину
+whole_part = numerator // denominator
+
+# Остаточна відповідь — ціла частина
+answer = whole_part
+```",12
+0a1dc8,EQ-ADD-SUB,721,"План: Додамо 335 до обох сторін рівняння, щоб знайти x.  
+x = 386 + 335.
+
+```python
+from fractions import Fraction
+
+x = 386 + 335
+answer = x
+```",721
+f2ca86,EQ-MUL,31,"План: Вираз x × 14 = 434 можна розв'язати, поділивши 434 на 14. Оскільки це ділення цілих чисел, використаємо Fraction для точного обчислення.
+
+```python
+from fractions import Fraction
+
+# Розв'язуємо рівняння x * 14 = 434
+x = Fraction(434, 14)
+
+# Остаточна відповідь
+answer = int(x)
+```",31
+fa0d5d,D-MUL10,1.03,"План: Щоб поділити десятковий дріб на 100, достатньо змістити кому на два знаки вліво. Це можна зробити, використовуючи ділення на 100 через Decimal.
+
+```python
+from decimal import Decimal
+
+# Обчислення 103 : 100
+result = Decimal('103') / Decimal('100')
+
+# Остаточна відповідь
+answer = float(result)
+```",103/100
+65678a,P-PCT,70,"План: Обчислимо 20% від 350 грн, використовуючи дріб 20/100 та множення на ціну.
+
+```python
+from fractions import Fraction
+from decimal import Decimal
+
+# Ціна товару
+price = 350
+
+# Знижка 20%
+discount_fraction = Fraction(20, 100)
+discount_amount = discount_fraction * price
+
+# Остаточна відповідь
+answer = int(discount_amount)
+```",70
+32ec90,EQ-ADD-SUB,34,"План: Віднімемо 128 від 162, щоб знайти значення x.
+
+```python
+from fractions import Fraction
+
+x = 162 - 128
+answer = x
+```",34
+85bed1,N-ORDER,21,"План: Виконуємо множення 18 × 7, потім віднімаємо результат від 147, враховуючи порядок дій (множення перед додаванням і відніманням).
+
+```python
+from fractions import Fraction
+
+# Виконуємо множення 18 × 7
+multiplication = 18 * 7
+# Віднімаємо від 147
+result = 147 - multiplication
+
+answer = result
+```",21
+e2cbbb,N-ADD-MULTI,1395,"План: Додамо дві багатоцифрові числа стовпчиком, використовуючи арифметичне додавання. Остаточна відповідь — сума чисел.
+
+```python
+from fractions import Fraction
+
+# Додавання двох чисел
+a = 739
+b = 656
+answer = a + b
+```",1395
+1e64d8,U-LEN,44,"План: Перевести дециметри в сантиметри (1 дм = 10 см), потім додати вже є відомі сантиметри.
+
+```python
+from fractions import Fraction
+
+# Переведення 4 дм у сантиметри: 4 * 10 = 40 см
+# Додати 4 см
+answer = 4 * 10 + 4
+```",44
+375235,MOTION,21,"План: Щоб знайти відстань, помножимо швидкість на час: 3 км/год × 7 год = 21 км.
+
+```python
+from fractions import Fraction
+
+# Швидкість та час
+speed = 3
+time = 7
+
+# Обчислення відстані
+distance = speed * time
+
+answer = distance
+```",21
+7d7f7f,MOTION,30,"План: Щоб знайти швидкість, ділимо відстань на час: 90 км / 3 год = 30 км/год.
+
+```python
+from fractions import Fraction
+
+# Відстань та час
+distance = 90
+time = 3
+
+# Обчислення швидкості
+speed = distance / time
+
+# Остаточна відповідь
+answer = int(speed)
+```",30

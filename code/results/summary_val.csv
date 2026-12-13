@@ -1,0 +1,10 @@
+модель,стратегія,val_acc,правильних
+Gemma-3-4B-it,"zero-shot, лише число",0.6503,199
+Gemma-3-4B-it,zero-shot chain-of-thought,0.8203,251
+Gemma-3-4B-it,few-shot tool use (код),0.9118,279
+MamayLM-4B,"zero-shot, лише число",0.5719,175
+MamayLM-4B,zero-shot chain-of-thought,0.8268,253
+MamayLM-4B,few-shot tool use (код),0.8987,275
+MamayLM-4B + LoRA,"zero-shot tool use, greedy + retry",0.9641,295
+MamayLM-4B + LoRA,+ self-consistency k=5 на слабких навичках,0.9673,296
+MamayLM-4B + LoRA (+синтетика),"zero-shot tool use, greedy + retry",0.9542,292
