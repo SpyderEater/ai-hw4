@@ -1,40 +1,94 @@
 ---
-title: Homework 1 -- Your Title Here
-author: John Doe
-course: Artificial Intelligence · UCU
-date: 2026-10-12
+title: Homework 4 -- Ukrainian school math with a small LM
+author: Денис Марченко
 ---
 
-## Introduction
+## Задача і підхід
 
-Write your report here using regular **Markdown**. This text is an example — replace it.
+Навчити модель вирішувати завдання з математики 5 класу, 29 навичок, має бути точний збіг відповіді. Принцип - модель пише Python-код (tool use), ми його виконуємо і лише форматуємо
 
-## Method
 
-Inline math works with single dollars: $f(x) = \sigma(Wx + b)$. Display math uses double dollars:
+Код: [`code/`](code/) · Модель: [Hugging Face](https://huggingface.co/mrnol/mamaylm-4b-ukr-math-pot-lora)
 
-$$
-\mathcal{L}(\theta) = -\frac{1}{N}\sum_{i=1}^{N} y_i \log \hat{y}_i
-$$
+## Валідація
 
-Code blocks are highlighted:
+стратифікований 20% спліт train.csv, 306 задач,  однаковий для всіх порівнянь; test для налаштування не використовувався.
 
-```python
-def accuracy(y_true, y_pred):
-    return (y_true == y_pred).mean()
-```
+## Промптинг
 
-## Results
+3 стратегії:
+Лише число - «напиши тільки відповідь». Модель рахує все «в голові».
+Chain-of-thought - розв'язуй крок за кроком, наприкінці напиши відповідь. Модель розписує обчислення текстом
+Few-shot tool use: 6 прикладів, після яких модель пише короткий план і програму на Python, а ми її виконуємо.
 
-| Model    | Accuracy | F1   |
-|----------|----------|------|
-| Baseline | 0.71     | 0.68 |
-| Ours     | 0.84     | 0.82 |
+Найгірші навички:
+N-ROUND (округлення), 0.50–0.75 у всіх. Типова помилка — cut_off: модель відкидає цифри замість округлення. Після навчання з'явилась інша помилка: модель повертає кількість тисяч (21 замість 22000), бо рахує n // 1000 і забуває помножити назад.
+D-MUL10 (ділення на 10/100/1000), 0.58–0.75. Здебільшого це помилка формату: 138 : 10 датасет вимагає записати як 69/5, а модель пише 13.8. Значення правильне, але не збігається точно.
+F-MIXED, N-DIVREM, U-MASS у промптингу без навчання. Модель плутає цілу частину з остачею (remainder_as_whole) і переведення одиниць маси. Fine-tuning виправив ці навички до 1.00.
 
-Images go into the `images/` folder:
 
-<!-- ![Training loss](images/loss.png) -->
+## Fine-tuning
 
-## Conclusion
+Дистиляція з Qwen3-4B-Instruct-2507: "вчитель" Qwen3-4B-Instruct-2507 писав програми для  задач train, лишались тільки ті, що дали правильну відповідь . LoRA на MamayLM  навчання лише на відповідях. Результат проти найкращого промптингу.
 
-> Summarize your findings here.
+## Self-consistency
+
+k=5 семплів + greedy, голосування; лише на 4 найслабших навичках; приріст на val і на лідерборді.
+
+## Невдалі спроби
+
+
+- вчитель із few-shot промптом був надто повільний на T4 → zero-shot і підвибірка;
+- Gemma 3 на T4 працює у float32 → OOM, менші батчі;
+- синтетичні задачі (бонус): 134 задачі для 4 навичок, val 0.964 → 0.954; чому (D-MUL10 став відкидати дробову частину, мала вибірка). 
+- друга хвиля self-consistency не змінила позицію на лідерборді.
+
+## Фінальна модель і запуск
+
+фінальна модель: MamayLM-4B + LoRA-адаптер, без синтетики;
+фінальні сабміти: submission_ft_sc_all.csv і submission_ft_sc_weak.csv, обидва 0.98127 public;
+як відтворити: нотбуки 01 → 02 у Colab T4, 03 необов'язковий, 04 працює без GPU; деталі в code/README.md.
+
+## Висновки
+
+найбільше дав код замість рахування в голові: 0.82 → 0.91;
+дистиляція з Qwen дала 0.91 → 0.964;
+голосування додало ще трохи;
+синтетика не допомогла;
+далі: синтетика, що точно відтворює формат відповідей датасету, і більше епох.
+
+## Додаток
+
+### A1. Точність на val (306 задач)
+
+| Модель | Стратегія | Val |
+|---|---|---|
+| Gemma-3-4B-it | zero-shot, лише число | 0.650 |
+| Gemma-3-4B-it | zero-shot chain-of-thought | 0.820 |
+| Gemma-3-4B-it | few-shot tool use (код) | 0.912 |
+| MamayLM-4B | zero-shot, лише число | 0.572 |
+| MamayLM-4B | zero-shot chain-of-thought | 0.827 |
+| MamayLM-4B | few-shot tool use (код) | 0.899 |
+| MamayLM-4B + LoRA | zero-shot tool use, greedy + retry | 0.964 |
+| MamayLM-4B + LoRA | + self-consistency k=5 на слабких навичках | **0.967** |
+| MamayLM-4B + LoRA + синтетика | zero-shot tool use, greedy + retry | 0.954 |
+
+Kaggle public: 0.97846 (greedy), 0.98127 (self-consistency).
+
+![Точність на val](images/val_accuracy.png)
+
+### A2. Точність за навичками
+
+![Точність за навичками](images/per_skill_heatmap.png)
+
+### A3. Помилки на val
+
+| Прогін | Помилок | Неправильне значення | Збіг з typical_errors | Лише формат | Немає відповіді |
+|---|---|---|---|---|---|
+| Gemma CoT | 55 | 43 | 9 | 3 | 0 |
+| MamayLM CoT | 53 | 39 | 10 | 3 | 1 |
+| Gemma few-shot код | 27 | 8 | 14 | 3 | 2 |
+| MamayLM few-shot код | 31 | 18 | 5 | 0 | 8 |
+| MamayLM + LoRA | 11 | 5 | 1 | 4 | 1 |
+
+Fine-tuned vs Gemma few-shot код на тих самих задачах: обидві правильні 273, лише fine-tuned 22, лише Gemma 6, обидві помилились 5.
