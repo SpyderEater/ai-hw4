@@ -1,6 +1,4 @@
-# HW4 — код і результати
 
-Звіт: `../report.md` (GitHub Pages). Тут — відтворюваний код, передбачення й таблиці.
 
 ## Ukrainian school math with a small LM (AI 2026)
 
@@ -35,20 +33,7 @@ Val — стратифіковані 20% `train.csv` (306 задач, seed 42), 
 | MamayLM-4B + LoRA | + self-consistency k=5 на слабких навичках | **0.967** |
 | MamayLM-4B + LoRA + синтетика | zero-shot tool use, greedy + retry | 0.954 |
 
-Kaggle (public): `submission_ft.csv` 0.97846, `submission_ft_sc_weak.csv` 0.98127, `submission_ft_sc_all.csv` 0.98127. Фінальні сабміти: `submission_ft_sc_all.csv` і `submission_ft_sc_weak.csv`.
 
-Модель: <https://huggingface.co/НІК/mamaylm-4b-ukr-math-pot-lora> *(заміни НІК)*
-
-## Як відтворити
-
-Потрібно: Google Colab з GPU **T4**, Hugging Face токен із правом write у Colab Secrets як `HF_TOKEN`, прийняті ліцензії `google/gemma-3-4b-it` і `INSAIT-Institute/MamayLM-Gemma-3-4B-IT-v1.0`, дані змагання (zip) у `MyDrive/hw4_math/data/`.
-
-1. `01_main_pipeline.ipynb` — усі клітинки підряд (≈2.5–3 год на T4). Результати пишуться в `MyDrive/hw4_math`: `preds/`, `results.json`, `sft_teacher.jsonl`, адаптер `lora/`, `submission_ft.csv`.
-2. `02_self_consistency.ipynb` — бере `lora/` і передбачення з кроку 1 (≈40 хв), створює `submission_ft_sc_weak.csv`; останні дві клітинки — друга хвиля SC і `submission_ft_sc_all.csv`.
-3. `03_synthetic_data.ipynb` — необов'язково (бонус, ≈35 хв): адаптер `lora_synth/` і порівняння на val.
-4. `04_analysis.ipynb` — локально без GPU: `pip install pandas matplotlib`, покласти `train.csv` у `data/`, запустити з папки `notebooks/`.
-
-Перезапуск сесії між розділами безпечний: кожен розділ читає попередні результати з Drive. Після переривання клітинки під час генерації чи навчання роби *Runtime → Restart session*, інакше GPU-пам'ять лишається зайнятою.
 
 ## Правила змагання
 
